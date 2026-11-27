@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Alasan Belum Pembelanjaan &amp; Lapor Dana - Dasbor Simenulis TA 2026</title>
+    <meta name="description" content="Daftar sekolah yang berstatus Belum Pembelanjaan melalui SIPLah atau Belum Lapor Dana Diterima beserta formulir konfirmasi alasan dan bukti dukung Program Bantuan SiMenulis Kabupaten Ciamis TA 2026.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v3 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        @keyframes scribble {
+            0% { transform: rotate(0deg) translateX(0); }
+            15% { transform: rotate(-10deg) translateX(2px) translateY(-2px); }
+            30% { transform: rotate(5deg) translateX(4px) translateY(0); }
+            45% { transform: rotate(-10deg) translateX(6px) translateY(-2px); }
+            60% { transform: rotate(5deg) translateX(4px) translateY(0); }
+            75% { transform: rotate(-10deg) translateX(2px) translateY(-2px); }
+            100% { transform: rotate(0deg) translateX(0); }
+        }
+        .pencil-animate {
+            animation: scribble 1s ease-in-out infinite;
+            transform-origin: 15% 85%;
+        }
+        .table-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .table-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+        .dark .table-scroll::-webkit-scrollbar-track { background: #1e293b; }
+        .table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .dark .table-scroll::-webkit-scrollbar-thumb { background: #475569; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 min-h-screen flex flex-col py-8 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 antialiased transition-colors duration-200">
+
+    <!-- Full-page Loader State -->
+    <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-white/85 dark:bg-slate-900/85 backdrop-blur-sm text-slate-700 dark:text-slate-200">
+        <div class="pencil-animate text-blue-600 dark:text-blue-500">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m15 5 4 4" />
+            </svg>
+        </div>
+        <p id="loaderText" class="text-sm sm:text-base font-bold tracking-wide animate-pulse">Memuat daftar sekolah berstatus Belum...</p>
+    </div>
+
+    <!-- Modal Formulir Konfirmasi Kendala -->
+    <div id="klarifikasiModal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-4 transition-opacity duration-300 opacity-0" onclick="closeKlarifikasiModal()">
+        <div id="klarifikasiModalCard" class="relative w-full max-w-lg bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden max-h-[92vh] flex flex-col transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-[#0B2545] to-[#0e3f82] text-white px-5 py-4 flex items-center justify-between flex-shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="bg-white/15 p-2 rounded-xl flex-shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base font-bold leading-tight">Formulir Konfirmasi Kendala</h3>
+                        <p class="text-[11px] sm:text-xs text-blue-100/90 mt-0.5 truncate">Sampaikan kendala belum pembelanjaan / belum lapor dana</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeKlarifikasiModal()" aria-label="Tutup Formulir" class="text-white/80 hover:text-white hover:bg-white/15 rounded-lg p-1.5 transition-colors focus:outline-none cursor-pointer flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Form View -->
+            <form id="klarifikasiForm" onsubmit="submitKlarifikasiForm(event)" class="p-5 overflow-y-auto flex-1 space-y-3.5 text-sm">
+                <!-- Inline Error Banner -->
+                <div id="klarifikasiErrorAlert" class="hidden flex items-start gap-2.5 p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span id="klarifikasiErrorText">Terjadi kesalahan saat mengirim data.</span>
+                </div>
+
+                <!-- Kartu Sekolah Terpilih -->
+                <div class="rounded-xl bg-blue-50/70 dark:bg-blue-900/25 border border-blue-200 dark:border-blue-800/60 p-3.5">
+                    <p id="klarifikasiDisplayNama" class="text-sm font-extrabold text-[#0B2545] dark:text-slate-100 leading-snug">-</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                        NPSN: <span id="klarifikasiDisplayNpsn" class="font-mono font-bold">-</span> • <span id="klarifikasiDisplayKec">-</span>
+                    </p>
+                    <input type="hidden" id="klarifikasiNpsn">
+                    <input type="hidden" id="klarifikasiNamaSekolah">
+                    <input type="hidden" id="klarifikasiKecamatan">
+                </div>
+
+                <!-- Info jika sekolah sudah pernah mengisi kendala sebelumnya -->
+                <div id="klarifikasiPrevBanner" class="hidden flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/25 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-200 text-xs">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div class="min-w-0">
+                        <p class="font-bold">Kendala sebelumnya sudah tercatat.</p>
+                        <p class="mt-0.5 text-[11px] opacity-85">Anda dapat mengisi kembali di bawah ini jika ingin memperbarui perkembangan terbaru.</p>
+                    </div>
+                </div>
+
+                <!-- Status yang Belum Dilakukan (Otomatis dari Data) -->
+                <div id="klarifikasiJenisGroup">
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Status yang Belum Dilakukan</label>
+                    <input type="hidden" id="klarifikasiJenisValue">
+                    <div class="flex flex-wrap gap-2">
+                        <span id="klarifikasiBadgeBelanja" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-900/25 text-xs font-semibold text-rose-700 dark:text-rose-300">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 flex-shrink-0"></span>
+                            <span>Belum Pembelanjaan melalui SIPLah</span>
+                        </span>
+                        <span id="klarifikasiBadgeDana" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-900/25 text-xs font-semibold text-amber-800 dark:text-amber-300">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0"></span>
+                            <span>Belum Lapor Dana Diterima</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Status / Kendala Utama -->
+                <div>
+                    <label for="klarifikasiAlasanUtama" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Status / Kendala Utama <span class="text-rose-500">*</span></label>
+                    <select id="klarifikasiAlasanUtama" required onchange="handleKlarifikasiAlasanChange()" class="w-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 cursor-pointer">
+                        <option value="">-- Pilih Status / Kendala Utama --</option>
+                        <optgroup label="Tidak Ada Kendala">
+                            <option value="Tidak ada kendala (sedang dalam proses)">Tidak ada kendala (sedang dalam proses)</option>
+                        </optgroup>
+                        <optgroup label="Terdapat Kendala">
+                            <option value="Rekening / Akun BSI CMS belum aktif atau terkunci">Rekening / Akun BSI CMS belum aktif atau terkunci</option>
+                            <option value="Kendala login / akses aplikasi SIPLah">Kendala login / akses aplikasi SIPLah</option>
+                            <option value="Dana belum masuk / belum terverifikasi di rekening">Dana belum masuk / belum terverifikasi di rekening</option>
+                            <option value="Kendala teknis pada aplikasi SiMenulis">Kendala teknis pada aplikasi SiMenulis</option>
+                            <option value="Kendala lainnya">Kendala lainnya</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Saran cepat FAQ BSI -->
+                <div id="klarifikasiFaqHint" class="hidden flex items-start gap-2.5 p-3 rounded-xl bg-teal-50 dark:bg-teal-900/30 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 text-xs">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0 mt-0.5 text-teal-600 dark:text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div>
+                        Butuh panduan cepat aktivasi BSI? Cek solusi langkah demi langkah di
+                        <a id="klarifikasiFaqLink" href="faq-bsi.html" class="font-bold underline text-teal-700 dark:text-teal-300 hover:text-teal-900">Halaman FAQ Aktivasi Rekening BSI</a>.
+                    </div>
+                </div>
+
+                <!-- Penjelasan Detail -->
+                <div>
+                    <label for="klarifikasiKeterangan" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                        Penjelasan Detail <span id="klarifikasiKeteranganReq" class="text-rose-500">*</span><span id="klarifikasiKeteranganOpt" class="hidden text-slate-400 font-normal">(opsional)</span>
+                    </label>
+                    <textarea id="klarifikasiKeterangan" rows="3" required placeholder="Jelaskan kendala kenapa belum melakukan pembelanjaan / lapor dana diterima serta langkah yang sedang ditempuh..." class="w-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-y"></textarea>
+                </div>
+
+                <!-- Jabatan Pengisi -->
+                <div>
+                    <label for="klarifikasiJabatan" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Jabatan Pengisi <span class="text-rose-500">*</span></label>
+                    <select id="klarifikasiJabatan" required class="w-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 cursor-pointer">
+                        <option value="Kepala Sekolah">Kepala Sekolah</option>
+                        <option value="Bendahara">Bendahara</option>
+                        <option value="Operator Sekolah">Operator Sekolah</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <!-- Nama Pengisi & No. WhatsApp -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="klarifikasiPengisi" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Pengisi <span class="text-rose-500">*</span></label>
+                        <input type="text" id="klarifikasiPengisi" required placeholder="Nama lengkap" class="w-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="klarifikasiWa" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">No. WhatsApp Aktif <span class="text-rose-500">*</span></label>
+                        <input type="tel" id="klarifikasiWa" required placeholder="Contoh: 081234567890" class="w-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Upload Bukti Dukung (Foto / Screenshot / PDF) -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                        Bukti Dukung (Foto / Screenshot) <span class="text-slate-400 font-normal">(opsional, maks. 5 MB)</span>
+                    </label>
+                    <input type="file" id="klarifikasiBuktiInput" accept="image/*,.pdf" class="hidden" onchange="handleKlarifikasiFileChange(event)">
+                    <label for="klarifikasiBuktiInput" id="klarifikasiBuktiDropzone" ondragover="handleKlarifikasiDragOver(event)" ondragleave="handleKlarifikasiDragLeave(event)" ondrop="handleKlarifikasiDrop(event)" class="flex flex-col items-center justify-center gap-1.5 w-full px-4 py-3.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 bg-slate-50/80 dark:bg-slate-700/30 hover:border-blue-500 hover:bg-blue-50/40 dark:hover:border-blue-400 dark:hover:bg-slate-700/60 transition-all cursor-pointer text-center">
+                        <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Klik pilih foto / screenshot, seret file, atau tempel (Ctrl+V)</p>
+                        <p class="text-[11px] text-slate-400 dark:text-slate-400">JPG, PNG, WebP, atau PDF (foto otomatis dikompres agar ringan)</p>
+                    </label>
+
+                    <!-- Preview File Terpilih -->
+                    <div id="klarifikasiBuktiPreview" class="hidden mt-2 flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
+                        <img id="klarifikasiBuktiThumb" src="" alt="Preview bukti dukung" class="hidden w-14 h-14 object-cover rounded-lg border border-slate-200 dark:border-slate-600 flex-shrink-0 bg-white">
+                        <div id="klarifikasiBuktiPdfIcon" class="hidden w-14 h-14 rounded-lg bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center flex-shrink-0 font-bold text-xs border border-rose-200 dark:border-rose-800">
+                            PDF
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p id="klarifikasiBuktiName" class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">-</p>
+                            <p id="klarifikasiBuktiSize" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">-</p>
+                        </div>
+                        <button type="button" onclick="clearKlarifikasiBukti()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/30 transition-colors cursor-pointer flex-shrink-0" title="Hapus file">
+                            Hapus
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-700">
+                    <button type="button" onclick="closeKlarifikasiModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 transition-colors cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" id="klarifikasiSubmitBtn" class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#0e3f82] hover:bg-[#0b336b] active:scale-[0.98] shadow-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                        <svg id="klarifikasiSubmitSpinner" class="hidden animate-spin w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                        <span id="klarifikasiSubmitText">Kirim Kendala</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success View -->
+            <div id="klarifikasiSuccessView" class="hidden p-6 text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-slate-800 dark:text-slate-100">Kendala Berhasil Tersimpan!</h4>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Terima kasih, keterangan sekolah Anda telah tercatat dan status pada daftar telah diperbarui.</p>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-700/40 border border-slate-200 dark:border-slate-600 rounded-xl p-3.5 text-left text-xs space-y-1.5">
+                    <div class="flex justify-between gap-2">
+                        <span class="text-slate-500 dark:text-slate-400">Kode Konfirmasi:</span>
+                        <span id="klarifikasiSuccessId" class="font-mono font-bold text-[#0e3f82] dark:text-blue-400">-</span>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span class="text-slate-500 dark:text-slate-400">Sekolah:</span>
+                        <span id="klarifikasiSuccessSekolah" class="font-semibold text-slate-800 dark:text-slate-100 text-right">-</span>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span class="text-slate-500 dark:text-slate-400">Status Belum:</span>
+                        <span id="klarifikasiSuccessJenis" class="font-medium text-slate-700 dark:text-slate-200 text-right">-</span>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span class="text-slate-500 dark:text-slate-400">Kendala Utama:</span>
+                        <span id="klarifikasiSuccessAlasan" class="font-medium text-slate-700 dark:text-slate-200 text-right">-</span>
+                    </div>
+                    <div id="klarifikasiSuccessBuktiRow" class="hidden flex justify-between gap-2">
+                        <span class="text-slate-500 dark:text-slate-400">Bukti Dukung:</span>
+                        <a id="klarifikasiSuccessBuktiLink" href="#" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline text-right">Lihat File Terunggah</a>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center pt-1">
+                    <button type="button" onclick="closeKlarifikasiModal()" class="px-6 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#0e3f82] hover:bg-[#0b336b] transition-colors cursor-pointer">
+                        Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-2 md:gap-3">
+            <div class="bg-[#0e3f82] p-2 md:p-2.5 rounded-lg text-white shadow-sm flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 md:w-6 md:h-6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m15 5 4 4" />
+                </svg>
+            </div>
+            <div class="flex flex-col justify-center">
+                <h1 class="text-base md:text-xl font-extrabold text-[#0B2545] dark:text-slate-100 tracking-wide uppercase leading-tight">
+                    Dasbor Simenulis
+                </h1>
+                <p class="text-[#0B2545] dark:text-slate-300 text-[9px] md:text-[10px] font-bold tracking-wider uppercase mt-0.5">
+                    Kabupaten Ciamis
+                </p>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5 md:gap-2">
+            <span class="bg-[#0e3f82] text-white px-2.5 py-0.5 rounded-full text-[10px] md:text-xs font-bold mr-1 md:mr-2 shadow-sm">TA 2026</span>
+            <button onclick="toggleDarkMode()" aria-label="Ganti Mode Gelap/Terang" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 transition-colors focus:outline-none flex-shrink-0 p-1.5 md:p-2 rounded-lg cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 md:w-6 md:h-6 block dark:hidden">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 md:w-6 md:h-6 hidden dark:block text-yellow-400">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Tombol Kembali ke Dasbor -->
+    <div class="flex justify-end mb-5">
+        <a id="backToDashboardBtn" href="index.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#0e3f82] hover:text-white dark:hover:bg-[#0e3f82] dark:hover:text-white transition-all text-xs sm:text-sm font-semibold shadow-sm group border border-slate-200/80 dark:border-slate-700/80">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <span>Kembali ke Dasbor</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full flex flex-col gap-6">
+
+        <!-- Hero Section -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2545] via-[#0e3f82] to-teal-800 text-white shadow-xl p-6 sm:p-10 md:p-12">
+            <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-teal-500/15 blur-2xl pointer-events-none"></div>
+            <div class="absolute -left-12 -top-12 w-64 h-64 rounded-full bg-blue-400/15 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-3xl">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                    Formulir Konfirmasi
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-blue-100/90 leading-relaxed font-normal">
+                    Cari sekolah Anda pada daftar di bawah ini, lalu klik tombol <strong>Konfirmasi</strong> untuk menyampaikan keterangan serta bukti dukung.
+                </p>
+            </div>
+        </div>
+
+        <!-- 3 Summary Cards (Mengikuti gaya card halaman index) -->
+        <div id="cardsKonfirmasi" class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+            <!-- Card 1: Perlu Konfirmasi -->
+            <div id="cardStat_all" onclick="filterBySummaryCard('all')" class="konfirmasi-metric-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm p-4 sm:p-5 flex items-center gap-3.5 sm:gap-4 transition-all cursor-pointer hover:border-blue-300 dark:hover:border-blue-500 hover:shadow-md" title="Klik untuk menampilkan semua sekolah yang perlu konfirmasi">
+                <div class="bg-blue-50 dark:bg-blue-900/40 p-3 sm:p-3.5 rounded-xl text-blue-600 dark:text-blue-400 flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1v1H9V7zm5 0h1v1h-1V7zm-5 4h1v1H9v-1zm5 0h1v1h-1v-1zm-5 4h1v1H9v-1zm5 0h1v1h-1v-1z" /></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">Perlu Konfirmasi</p>
+                    <div class="flex items-baseline gap-1.5 mt-0.5">
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100" id="statPerluKonfirmasi">0</h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Sekolah</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
+                        Belanja: <span id="statBelumBelanjaCount" class="font-bold text-rose-600 dark:text-rose-400">0</span> • Lapor: <span id="statBelumDanaCount" class="font-bold text-amber-600 dark:text-amber-400">0</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 2: Sudah Konfirmasi -->
+            <div id="cardStat_sudah_isi" onclick="filterBySummaryCard('sudah_isi')" class="konfirmasi-metric-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm p-4 sm:p-5 flex items-center gap-3.5 sm:gap-4 transition-all cursor-pointer hover:border-emerald-300 dark:hover:border-emerald-500 hover:shadow-md" title="Klik untuk menampilkan sekolah yang sudah konfirmasi">
+                <div class="bg-emerald-50 dark:bg-emerald-900/40 p-3 sm:p-3.5 rounded-xl text-emerald-600 dark:text-emerald-400 flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">Sudah Konfirmasi</p>
+                    <div class="flex items-baseline gap-1.5 mt-0.5">
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100" id="statSudahIsi">0</h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Sekolah</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
+                        Capaian: <span id="pctSudahIsi" class="font-bold text-emerald-600 dark:text-emerald-400">0%</span> dari total
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 3: Belum Konfirmasi -->
+            <div id="cardStat_belum_isi" onclick="filterBySummaryCard('belum_isi')" class="konfirmasi-metric-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm p-4 sm:p-5 flex items-center gap-3.5 sm:gap-4 transition-all cursor-pointer hover:border-rose-300 dark:hover:border-rose-500 hover:shadow-md" title="Klik untuk menampilkan sekolah yang belum konfirmasi">
+                <div class="bg-rose-50 dark:bg-rose-900/40 p-3 sm:p-3.5 rounded-xl text-rose-500 dark:text-rose-400 flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">Belum Konfirmasi</p>
+                    <div class="flex items-baseline gap-1.5 mt-0.5">
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100" id="statBelumIsi">0</h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Sekolah</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
+                        Tersisa: <span id="pctBelumIsi" class="font-bold text-rose-600 dark:text-rose-400">0%</span> belum konfirmasi
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Banner Load Data -->
+        <div id="loadErrorBanner" class="hidden flex items-center gap-3 p-4 rounded-2xl bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Gagal memuat data sekolah dari server. Silakan muat ulang halaman atau periksa koneksi internet Anda.</span>
+        </div>
+
+        <!-- Full-Width Daftar Sekolah Card -->
+        <section class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col transition-colors">
+            <!-- Filter & Controls Bar -->
+            <div class="p-4 sm:p-5 md:p-6 border-b border-slate-100 dark:border-slate-700">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <!-- Filter Dropdowns -->
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
+                        <span class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">Filter Berdasarkan :</span>
+                        <select id="listStatusFilter" onchange="renderEligibleSchoolTable()" class="border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer">
+                            <option value="all">Semua</option>
+                            <option value="belum_isi">Belum Konfirmasi</option>
+                            <option value="sudah_isi">Sudah Konfirmasi</option>
+                        </select>
+
+                        <select id="listJenisFilter" onchange="renderEligibleSchoolTable()" class="border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer">
+                            <option value="">Semua Status Belum</option>
+                            <option value="belanja">Belum Pembelanjaan SIPLah</option>
+                            <option value="dana">Belum Lapor Dana Diterima</option>
+                        </select>
+
+                        <select id="listKecFilter" onchange="renderEligibleSchoolTable()" class="border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer">
+                            <option value="">Semua Kecamatan</option>
+                        </select>
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="relative w-full lg:w-72 flex-shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" id="listSearchInput" oninput="renderEligibleSchoolTable()" placeholder="Cari Sekolah / NPSN..." class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl py-2 pl-9 pr-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-scroll overflow-x-auto flex-1">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 dark:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 text-xs uppercase tracking-wider">
+                            <th class="px-4 py-3 font-semibold w-12 text-center">No</th>
+                            <th class="px-3 py-3 font-semibold">Kecamatan</th>
+                            <th class="px-3 py-3 font-semibold">NPSN</th>
+                            <th class="px-3 py-3 font-semibold">Nama Sekolah</th>
+                            <th class="px-3 py-3 font-semibold">Status Belum</th>
+                            <th class="px-4 py-3 font-semibold text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eligibleTableBody" class="divide-y divide-slate-100 dark:divide-slate-700 text-sm text-slate-600 dark:text-slate-300">
+                        <tr>
+                            <td colspan="6" class="px-4 py-12 text-center text-xs text-slate-400">Memuat daftar sekolah...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table Footer Info -->
+            <div class="border-t border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 px-5 py-3 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span id="tableCountInfo">Menampilkan 0 sekolah</span>
+                <span>Klik tombol <strong>Konfirmasi</strong> pada baris sekolah Anda untuk membuka formulir.</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-6 pb-2 border-t border-slate-200 dark:border-slate-700">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p>&copy; 2026 Dinas Pendidikan Kabupaten Ciamis.</p>
+            <p class="font-medium text-slate-600 dark:text-slate-300">Bidang Pembinaan Sekolah Dasar</p>
+        </div>
+    </footer>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxBFvluoYF9ghU54oTzcWcBqZWvotfI67DuM-TiXjslFWUf3keiday9u38hN2YIiFrunA/exec';
+        const belanjaSpreadsheetId = '11zJd08zLvnAoYB7jpnw4xFcQRw75IVuOwuMgqcFTyvw';
+
+        let dataPengisian = [];
+        let dataSalur = [];
+        let dataBelanja = [];
+        let klarifikasiData = [];
+        let eligibleSchools = [];
+        let selectedSchool = null;
+        let currentListFilter = 'all';
+
+        let klarifikasiBuktiState = {
+            base64: '',
+            name: '',
+            mimeType: '',
+            sizeBytes: 0
+        };
+
+        // Dark Mode Init & Toggle
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        function normalizeLinkUrl(url) {
+            if (!url) return '';
+            let raw = String(url).trim();
+            if (/^(https?:\/\/|mailto:|tel:|#|data:)/i.test(raw)) {
+                return raw.replace(/^https?:\/\/appdisdikkabciamis\.github\.io\/(?!simenulis\/)/i, 'https://appdisdikkabciamis.github.io/simenulis/');
+            }
+            let cleanPath = raw.replace(/^(\.\/|\/)+/, '');
+            if (cleanPath.toLowerCase().startsWith('simenulis/')) {
+                cleanPath = cleanPath.slice('simenulis/'.length);
+            }
+            if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                return cleanPath;
+            }
+            return `https://appdisdikkabciamis.github.io/simenulis/${cleanPath}`;
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function getRowValue(row, targetCol) {
+            if (!row) return '';
+            if (row[targetCol] !== undefined && row[targetCol] !== null && String(row[targetCol]).trim() !== '') {
+                return row[targetCol];
+            }
+            const targetClean = targetCol.toLowerCase().replace(/[^a-z0-9]/g, '');
+            for (const key of Object.keys(row)) {
+                const keyClean = key.toLowerCase().replace(/[^a-z0-9]/g, '');
+                if (keyClean === targetClean && row[key] !== undefined && row[key] !== null) {
+                    return row[key];
+                }
+            }
+            if (targetClean === 'lapordanaditerima' || targetClean === 'lapordana') {
+                return row['Lapor Dana Diterima'] || row['Dana Diterima'] || row['Dana'] || '';
+            }
+            return '';
+        }
+
+        function extractKecamatanFromWilayah(wilayah, fallbackKec = '') {
+            const raw = String(wilayah || '').trim();
+            if (raw) {
+                const match = raw.match(/Kec(?:amatan)?\.?\s*[^·\r\n,]+/i);
+                if (match && match[0]) {
+                    const name = match[0].replace(/^Kec(?:amatan)?\.?\s*/i, '').trim();
+                    if (name) return 'Kec. ' + name;
+                }
+            }
+            if (fallbackKec && String(fallbackKec).trim() !== '') {
+                return String(fallbackKec).trim();
+            }
+            return raw || '-';
+        }
+
+        function buildBelanjaData(belanjaRows, pengisianRows) {
+            const bRows = Array.isArray(belanjaRows) ? belanjaRows : [];
+            const pRows = Array.isArray(pengisianRows) ? pengisianRows : [];
+            const masterKecMap = new Map();
+            pRows.forEach(row => {
+                const npsn = String(row.NPSN || getRowValue(row, 'NPSN') || '').trim();
+                const kec = String(getRowValue(row, 'Kecamatan') || '').trim();
+                if (npsn && kec) masterKecMap.set(npsn, kec);
+            });
+
+            const normalized = [];
+            bRows.forEach(bRow => {
+                const npsn = String(bRow.NPSN || getRowValue(bRow, 'NPSN') || '').trim();
+                const nama = String(bRow['Nama Sekolah'] || getRowValue(bRow, 'Nama Sekolah') || '').trim();
+                if (!npsn && !nama) return;
+                const rawWilayah = getRowValue(bRow, 'Wilayah') || '';
+                const existingKec = getRowValue(bRow, 'Kecamatan') || '';
+                const fallbackKec = existingKec || (npsn ? (masterKecMap.get(npsn) || '') : '');
+                const rawPembelanjaan = String(getRowValue(bRow, 'Pembelanjaan') || '').toLowerCase().trim();
+                const isSudah = rawPembelanjaan.includes('sudah') || rawPembelanjaan === 'ya' || rawPembelanjaan === 'ada' || rawPembelanjaan === 'selesai' || rawPembelanjaan === 'v' || rawPembelanjaan === '✓' || rawPembelanjaan === 'true' || rawPembelanjaan === '1';
+
+                normalized.push({
+                    NPSN: npsn,
+                    'Nama Sekolah': nama,
+                    Kecamatan: extractKecamatanFromWilayah(rawWilayah, fallbackKec),
+                    Pembelanjaan: isSudah ? 'Sudah' : 'Belum'
+                });
+            });
+            return normalized;
+        }
+
+        function buildSalurData(pengisianRows, salurRows) {
+            const pRows = Array.isArray(pengisianRows) ? pengisianRows : [];
+            const sRows = Array.isArray(salurRows) ? salurRows : [];
+            const salurNpsnMap = new Map();
+            sRows.forEach(row => {
+                const npsn = String(row.NPSN || getRowValue(row, 'NPSN') || '').trim();
+                if (npsn) salurNpsnMap.set(npsn, row);
+            });
+
+            const merged = [];
+            const seen = new Set();
+            pRows.forEach(pRow => {
+                const npsn = String(pRow.NPSN || getRowValue(pRow, 'NPSN') || '').trim();
+                if (npsn) seen.add(npsn);
+                const sRow = npsn ? salurNpsnMap.get(npsn) : null;
+                if (sRow) {
+                    const rawLapor = getRowValue(sRow, 'Lapor Dana Diterima') || getRowValue(sRow, 'Dana Diterima') || getRowValue(sRow, 'Dana');
+                    const isLaporSudah = rawLapor && String(rawLapor).toLowerCase().includes('sudah');
+                    merged.push({
+                        NPSN: npsn,
+                        'Nama Sekolah': String(getRowValue(pRow, 'Nama Sekolah') || getRowValue(sRow, 'Nama Sekolah') || '').trim(),
+                        Kecamatan: String(getRowValue(pRow, 'Kecamatan') || getRowValue(sRow, 'Kecamatan') || '').trim(),
+                        inSalur: true,
+                        'Dana Diterima': 'Sudah',
+                        'Lapor Dana Diterima': isLaporSudah ? 'Sudah' : 'Belum'
+                    });
+                }
+            });
+            sRows.forEach(sRow => {
+                const npsn = String(sRow.NPSN || getRowValue(sRow, 'NPSN') || '').trim();
+                if (npsn && !seen.has(npsn)) {
+                    const rawLapor = getRowValue(sRow, 'Lapor Dana Diterima') || getRowValue(sRow, 'Dana Diterima') || getRowValue(sRow, 'Dana');
+                    const isLaporSudah = rawLapor && String(rawLapor).toLowerCase().includes('sudah');
+                    merged.push({
+                        NPSN: npsn,
+                        'Nama Sekolah': String(getRowValue(sRow, 'Nama Sekolah') || '').trim(),
+                        Kecamatan: String(getRowValue(sRow, 'Kecamatan') || '').trim(),
+                        inSalur: true,
+                        'Dana Diterima': 'Sudah',
+                        'Lapor Dana Diterima': isLaporSudah ? 'Sudah' : 'Belum'
+                    });
+                }
+            });
+            return merged;
+        }
+
+        function fetchBelanjaViaGviz() {
+            return new Promise((resolve, reject) => {
+                const cbName = '__handleBelanjaGviz_' + Date.now();
+                const script = document.createElement('script');
+                let settled = false;
+                const cleanup = () => {
+                    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                };
+                const timer = setTimeout(() => {
+                    if (!settled) { settled = true; cleanup(); reject(new Error('Timeout mengambil sheet belanja')); }
+                }, 15000);
+
+                window[cbName] = function(response) {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    try {
+                        if (!response || response.status !== 'ok' || !response.table) {
+                            reject(new Error('Respons gviz tidak valid'));
+                            return;
+                        }
+                        const cols = response.table.cols || [];
+                        const rows = response.table.rows || [];
+                        let headers = cols.map(c => String(c.label || '').trim());
+                        let startIdx = 0;
+                        if (headers.every(h => !h) && rows.length > 0 && rows[0].c) {
+                            headers = rows[0].c.map(cell => (cell && cell.v !== null && cell.v !== undefined) ? String(cell.f || cell.v).trim() : '');
+                            startIdx = 1;
+                        }
+                        const mapped = [];
+                        for (let i = startIdx; i < rows.length; i++) {
+                            const r = rows[i];
+                            if (!r || !r.c) continue;
+                            const obj = {};
+                            let hasVal = false;
+                            headers.forEach((h, idx) => {
+                                if (!h) return;
+                                const cell = r.c[idx];
+                                const val = (cell && cell.f !== undefined && cell.f !== null)
+                                    ? String(cell.f).trim()
+                                    : (cell && cell.v !== undefined && cell.v !== null ? String(cell.v).trim() : '');
+                                if (val !== '') hasVal = true;
+                                obj[h] = val;
+                            });
+                            if (hasVal) mapped.push(obj);
+                        }
+                        resolve(mapped);
+                    } catch (err) {
+                        reject(err);
+                    }
+                };
+                script.onerror = () => {
+                    if (!settled) { settled = true; clearTimeout(timer); cleanup(); reject(new Error('Gagal memuat sheet belanja')); }
+                };
+                script.src = `https://docs.google.com/spreadsheets/d/${belanjaSpreadsheetId}/gviz/tq?sheet=belanja&tqx=responseHandler:${cbName}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        function setKlarifikasiRecords(serverList) {
+            // Hapus cache lama di browser agar data selalu sinkron 100% dengan isi Google Sheets
+            try { localStorage.removeItem('simenulis_klarifikasi_cache'); } catch (e) {}
+            klarifikasiData = Array.isArray(serverList)
+                ? serverList.filter(item => item && item.npsn)
+                : [];
+        }
+
+        function getKlarifikasiRecord(npsn, contextType) {
+            const targetNpsn = String(npsn || '').trim();
+            if (!targetNpsn || !Array.isArray(klarifikasiData) || klarifikasiData.length === 0) return null;
+            for (let i = klarifikasiData.length - 1; i >= 0; i--) {
+                const rec = klarifikasiData[i];
+                if (String(rec.npsn || '').trim() !== targetNpsn) continue;
+                const j = String(rec.jenis || '').toLowerCase();
+                if (!contextType) return rec;
+                if (contextType === 'belanja' && (j.includes('belanja') || j.includes('siplah'))) return rec;
+                if (contextType === 'dana' && (j.includes('lapor dana') || j.includes('dana diterima'))) return rec;
+            }
+            return null;
+        }
+
+        function hasSchoolFilledAllNeeded(item) {
+            const gotB = !item.belumBelanja || !!getKlarifikasiRecord(item.npsn, 'belanja');
+            const gotD = !item.belumLaporDana || !!getKlarifikasiRecord(item.npsn, 'dana');
+            return gotB && gotD;
+        }
+
+        function computeEligibleSchools() {
+            const byNpsn = new Map();
+            dataBelanja.forEach(row => {
+                const val = String(row.Pembelanjaan || '').toLowerCase().trim();
+                if (!val.includes('sudah')) {
+                    const npsn = String(row.NPSN || '').trim();
+                    if (!npsn) return;
+                    const entry = byNpsn.get(npsn) || { npsn, nama: row['Nama Sekolah'], kec: row.Kecamatan, belumBelanja: false, belumLaporDana: false };
+                    entry.belumBelanja = true;
+                    byNpsn.set(npsn, entry);
+                }
+            });
+            dataSalur.forEach(row => {
+                const hasDana = !!row.inSalur || String(row['Dana Diterima'] || '').toLowerCase().trim() === 'sudah';
+                if (!hasDana) return;
+                const valLapor = String(row['Lapor Dana Diterima'] || '').toLowerCase().trim();
+                if (!valLapor.includes('sudah')) {
+                    const npsn = String(row.NPSN || '').trim();
+                    if (!npsn) return;
+                    const entry = byNpsn.get(npsn) || { npsn, nama: row['Nama Sekolah'], kec: row.Kecamatan, belumBelanja: false, belumLaporDana: false };
+                    if (!entry.nama) entry.nama = row['Nama Sekolah'];
+                    if (!entry.kec) entry.kec = row.Kecamatan;
+                    entry.belumLaporDana = true;
+                    byNpsn.set(npsn, entry);
+                }
+            });
+
+            eligibleSchools = Array.from(byNpsn.values()).sort((a, b) => {
+                const filledA = hasSchoolFilledAllNeeded(a) ? 1 : 0;
+                const filledB = hasSchoolFilledAllNeeded(b) ? 1 : 0;
+                if (filledA !== filledB) return filledA - filledB;
+                const k = String(a.kec || '').localeCompare(String(b.kec || ''));
+                if (k !== 0) return k;
+                return String(a.nama || '').localeCompare(String(b.nama || ''));
+            });
+
+            updateHeroStats();
+            populateListKecFilter();
+            renderEligibleSchoolTable();
+        }
+
+        function updateHeroStats() {
+            const total = eligibleSchools.length;
+            let sudahIsi = 0;
+            let belumBelanjaCount = 0;
+            let belumDanaCount = 0;
+            eligibleSchools.forEach(item => {
+                if (hasSchoolFilledAllNeeded(item)) sudahIsi++;
+                if (item.belumBelanja) belumBelanjaCount++;
+                if (item.belumLaporDana) belumDanaCount++;
+            });
+            const belumIsi = total - sudahIsi;
+            const pctSudah = total > 0 ? Math.round((sudahIsi / total) * 100) : 0;
+            const pctBelum = total > 0 ? Math.round((belumIsi / total) * 100) : 0;
+
+            document.getElementById('statPerluKonfirmasi').textContent = Number(total).toLocaleString('id-ID');
+            document.getElementById('statSudahIsi').textContent = Number(sudahIsi).toLocaleString('id-ID');
+            document.getElementById('statBelumIsi').textContent = Number(belumIsi).toLocaleString('id-ID');
+
+            const elBelanja = document.getElementById('statBelumBelanjaCount');
+            const elDana = document.getElementById('statBelumDanaCount');
+            const elPctSudah = document.getElementById('pctSudahIsi');
+            const elPctBelum = document.getElementById('pctBelumIsi');
+            if (elBelanja) elBelanja.textContent = Number(belumBelanjaCount).toLocaleString('id-ID');
+            if (elDana) elDana.textContent = Number(belumDanaCount).toLocaleString('id-ID');
+            if (elPctSudah) elPctSudah.textContent = pctSudah + '%';
+            if (elPctBelum) elPctBelum.textContent = pctBelum + '%';
+        }
+
+        function filterBySummaryCard(mode) {
+            const sel = document.getElementById('listStatusFilter');
+            if (sel) sel.value = mode;
+            renderEligibleSchoolTable();
+        }
+
+        function updateSummaryCardActiveState(activeMode) {
+            const baseBorders = ['border-slate-200', 'dark:border-slate-700'];
+            const activeStyles = {
+                all: ['ring-2', 'ring-blue-500/70', 'border-blue-400', 'dark:border-blue-500'],
+                sudah_isi: ['ring-2', 'ring-emerald-500/70', 'border-emerald-400', 'dark:border-emerald-500'],
+                belum_isi: ['ring-2', 'ring-rose-500/70', 'border-rose-400', 'dark:border-rose-500']
+            };
+            Object.keys(activeStyles).forEach(key => {
+                const card = document.getElementById('cardStat_' + key);
+                if (!card) return;
+                card.classList.remove(...activeStyles[key]);
+                if (key === activeMode) {
+                    card.classList.remove(...baseBorders);
+                    card.classList.add(...activeStyles[key]);
+                } else {
+                    card.classList.add(...baseBorders);
+                }
+            });
+        }
+
+        function populateListKecFilter() {
+            const sel = document.getElementById('listKecFilter');
+            if (!sel) return;
+            const current = sel.value;
+            const kecSet = new Set();
+            eligibleSchools.forEach(s => { if (s.kec && s.kec !== '-') kecSet.add(s.kec); });
+            sel.innerHTML = '<option value="">Semua Kecamatan</option>';
+            Array.from(kecSet).sort().forEach(k => {
+                const opt = document.createElement('option');
+                opt.value = k;
+                opt.textContent = k;
+                sel.appendChild(opt);
+            });
+            if (current && kecSet.has(current)) sel.value = current;
+        }
+
+        function renderEligibleSchoolTable() {
+            const tbody = document.getElementById('eligibleTableBody');
+            const countInfo = document.getElementById('tableCountInfo');
+            if (!tbody) return;
+
+            const q = String(document.getElementById('listSearchInput')?.value || '').trim().toLowerCase();
+            const kecFilter = String(document.getElementById('listKecFilter')?.value || '').trim();
+            const jenisFilter = String(document.getElementById('listJenisFilter')?.value || '').trim();
+            const statusFilter = String(document.getElementById('listStatusFilter')?.value || 'all').trim();
+            updateSummaryCardActiveState(statusFilter);
+
+            const filtered = eligibleSchools.filter(item => {
+                const isFilled = hasSchoolFilledAllNeeded(item);
+                if (statusFilter === 'belum_isi' && isFilled) return false;
+                if (statusFilter === 'sudah_isi' && !isFilled) return false;
+                if (jenisFilter === 'belanja' && !item.belumBelanja) return false;
+                if (jenisFilter === 'dana' && !item.belumLaporDana) return false;
+                if (kecFilter && item.kec !== kecFilter) return false;
+                if (q && !(item.npsn.toLowerCase().includes(q) || item.nama.toLowerCase().includes(q) || item.kec.toLowerCase().includes(q))) {
+                    return false;
+                }
+                return true;
+            });
+
+            if (countInfo) {
+                countInfo.textContent = `Menampilkan ${filtered.length} dari ${eligibleSchools.length} sekolah berstatus Belum`;
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-4 py-12 text-center text-sm text-slate-400">
+                            Tidak ada sekolah yang sesuai dengan filter saat ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = '';
+            filtered.forEach((item, index) => {
+                const isFilled = hasSchoolFilledAllNeeded(item);
+
+                let statusBelumHtml = '<div class="flex flex-wrap justify-start gap-1">';
+                if (item.belumBelanja) {
+                    statusBelumHtml += `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 border border-rose-200 dark:border-rose-800 whitespace-nowrap">Belum Belanja</span>`;
+                }
+                if (item.belumLaporDana) {
+                    statusBelumHtml += `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300 border border-amber-200 dark:border-amber-800 whitespace-nowrap">Belum Lapor Dana</span>`;
+                }
+                statusBelumHtml += '</div>';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors';
+                tr.innerHTML = `
+                    <td class="px-4 py-3 text-center text-xs text-slate-400 font-medium">${index + 1}</td>
+                    <td class="px-3 py-3 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">${escapeHTML(item.kec || '-')}</td>
+                    <td class="px-3 py-3 font-mono text-xs sm:text-sm text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHTML(item.npsn)}</td>
+                    <td class="px-3 py-3 font-semibold text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-snug">${escapeHTML(item.nama)}</td>
+                    <td class="px-3 py-3 text-left">${statusBelumHtml}</td>
+                    <td class="px-4 py-3 text-center whitespace-nowrap"></td>
+                `;
+
+                const actionTd = tr.lastElementChild;
+                const actionBtn = document.createElement('button');
+                actionBtn.type = 'button';
+                if (isFilled) {
+                    actionBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:hover:bg-emerald-900/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition-all cursor-pointer';
+                    actionBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg><span>Sudah Konfirmasi</span>`;
+                } else {
+                    actionBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0e3f82] hover:bg-[#0b336b] text-white shadow-sm active:scale-95 transition-all cursor-pointer';
+                    actionBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg><span>Konfirmasi</span>`;
+                }
+                actionBtn.addEventListener('click', () => openKlarifikasiModal(item, ''));
+                actionTd.appendChild(actionBtn);
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        // === MODAL FORM KONFIRMASI ===
+        function openKlarifikasiModal(item, contextType = '') {
+            if (!item) return;
+            selectedSchool = item;
+
+            const modal = document.getElementById('klarifikasiModal');
+            const card = document.getElementById('klarifikasiModalCard');
+            const form = document.getElementById('klarifikasiForm');
+            const successView = document.getElementById('klarifikasiSuccessView');
+            const errAlert = document.getElementById('klarifikasiErrorAlert');
+            const faqHint = document.getElementById('klarifikasiFaqHint');
+            const prevBanner = document.getElementById('klarifikasiPrevBanner');
+
+            if (form) { form.reset(); form.classList.remove('hidden'); }
+            if (successView) successView.classList.add('hidden');
+            if (errAlert) errAlert.classList.add('hidden');
+            if (faqHint) faqHint.classList.add('hidden');
+            handleKlarifikasiAlasanChange();
+            clearKlarifikasiBukti();
+            setKlarifikasiSubmitting(false);
+
+            document.getElementById('klarifikasiNpsn').value = item.npsn || '';
+            document.getElementById('klarifikasiNamaSekolah').value = item.nama || '';
+            document.getElementById('klarifikasiKecamatan').value = item.kec || '';
+            document.getElementById('klarifikasiDisplayNama').textContent = item.nama || '-';
+            document.getElementById('klarifikasiDisplayNpsn').textContent = item.npsn || '-';
+            document.getElementById('klarifikasiDisplayKec').textContent = item.kec || '-';
+
+            const badgeBelanja = document.getElementById('klarifikasiBadgeBelanja');
+            const badgeDana = document.getElementById('klarifikasiBadgeDana');
+            const jenisInput = document.getElementById('klarifikasiJenisValue');
+            const jenisList = [];
+            if (item.belumBelanja) jenisList.push('Belum Pembelanjaan melalui SIPLah');
+            if (item.belumLaporDana) jenisList.push('Belum Lapor Dana Diterima');
+
+            if (badgeBelanja) badgeBelanja.classList.toggle('hidden', !item.belumBelanja);
+            if (badgeDana) badgeDana.classList.toggle('hidden', !item.belumLaporDana);
+            if (jenisInput) jenisInput.value = jenisList.join(' & ');
+
+            const prevRec = getKlarifikasiRecord(item.npsn, contextType || (item.belumBelanja ? 'belanja' : 'dana'));
+            if (prevBanner) {
+                prevBanner.classList.toggle('hidden', !prevRec);
+            }
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modal.classList.add('opacity-100');
+                    if (card) {
+                        card.classList.remove('scale-95');
+                        card.classList.add('scale-100');
+                    }
+                }, 10);
+            }
+        }
+
+        function closeKlarifikasiModal() {
+            const modal = document.getElementById('klarifikasiModal');
+            const card = document.getElementById('klarifikasiModalCard');
+            if (modal && !modal.classList.contains('hidden')) {
+                modal.classList.remove('opacity-100');
+                modal.classList.add('opacity-0');
+                if (card) {
+                    card.classList.remove('scale-100');
+                    card.classList.add('scale-95');
+                }
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 250);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeKlarifikasiModal();
+        });
+
+        function handleKlarifikasiAlasanChange() {
+            const val = String(document.getElementById('klarifikasiAlasanUtama')?.value || '').toLowerCase();
+            const faqHint = document.getElementById('klarifikasiFaqHint');
+            if (faqHint) faqHint.classList.toggle('hidden', !val.includes('bsi'));
+
+            const isNoIssue = val.includes('tidak ada kendala');
+            const ketEl = document.getElementById('klarifikasiKeterangan');
+            const reqEl = document.getElementById('klarifikasiKeteranganReq');
+            const optEl = document.getElementById('klarifikasiKeteranganOpt');
+            if (ketEl) {
+                ketEl.required = !isNoIssue;
+                ketEl.placeholder = isNoIssue
+                    ? 'Opsional: tuliskan perkembangan proses saat ini atau perkiraan penyelesaian...'
+                    : 'Jelaskan kendala kenapa belum melakukan pembelanjaan / lapor dana diterima serta langkah yang sedang ditempuh...';
+            }
+            if (reqEl) reqEl.classList.toggle('hidden', isNoIssue);
+            if (optEl) optEl.classList.toggle('hidden', !isNoIssue);
+        }
+
+        function showKlarifikasiError(msg) {
+            const alertEl = document.getElementById('klarifikasiErrorAlert');
+            const textEl = document.getElementById('klarifikasiErrorText');
+            if (textEl) textEl.textContent = msg;
+            if (alertEl) alertEl.classList.remove('hidden');
+        }
+
+        function setKlarifikasiSubmitting(isSubmitting, customLabel) {
+            const btn = document.getElementById('klarifikasiSubmitBtn');
+            const spinner = document.getElementById('klarifikasiSubmitSpinner');
+            const text = document.getElementById('klarifikasiSubmitText');
+            if (btn) btn.disabled = isSubmitting;
+            if (spinner) spinner.classList.toggle('hidden', !isSubmitting);
+            if (text) text.textContent = isSubmitting ? (customLabel || 'Mengirim...') : 'Kirim Kendala';
+        }
+
+        // === UPLOAD BUKTI DUKUNG ===
+        function formatBytesReadable(bytes) {
+            if (!bytes || bytes <= 0) return '0 KB';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function clearKlarifikasiBukti() {
+            klarifikasiBuktiState = { base64: '', name: '', mimeType: '', sizeBytes: 0 };
+            const input = document.getElementById('klarifikasiBuktiInput');
+            const dropzone = document.getElementById('klarifikasiBuktiDropzone');
+            const preview = document.getElementById('klarifikasiBuktiPreview');
+            const thumb = document.getElementById('klarifikasiBuktiThumb');
+            const pdfIcon = document.getElementById('klarifikasiBuktiPdfIcon');
+            if (input) input.value = '';
+            if (dropzone) dropzone.classList.remove('hidden');
+            if (preview) preview.classList.add('hidden');
+            if (thumb) { thumb.src = ''; thumb.classList.add('hidden'); }
+            if (pdfIcon) pdfIcon.classList.add('hidden');
+        }
+
+        function handleKlarifikasiDragOver(e) {
+            e.preventDefault();
+            document.getElementById('klarifikasiBuktiDropzone')?.classList.add('border-blue-500', 'bg-blue-50/70', 'dark:bg-slate-700/70');
+        }
+        function handleKlarifikasiDragLeave(e) {
+            e.preventDefault();
+            document.getElementById('klarifikasiBuktiDropzone')?.classList.remove('border-blue-500', 'bg-blue-50/70', 'dark:bg-slate-700/70');
+        }
+        function handleKlarifikasiDrop(e) {
+            e.preventDefault();
+            handleKlarifikasiDragLeave(e);
+            const file = e.dataTransfer?.files?.[0];
+            if (file) processKlarifikasiFile(file);
+        }
+        function handleKlarifikasiFileChange(e) {
+            const file = e.target?.files?.[0];
+            if (file) processKlarifikasiFile(file);
+        }
+
+        function compressImageToDataUrl(file, maxDim = 1600, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('File gambar tidak valid atau rusak.'));
+                    img.onload = () => {
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (w > maxDim || h > maxDim) {
+                            const ratio = Math.min(maxDim / w, maxDim / h);
+                            w = Math.round(w * ratio);
+                            h = Math.round(h * ratio);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file.'));
+                reader.onload = () => resolve(String(reader.result || ''));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function processKlarifikasiFile(file) {
+            document.getElementById('klarifikasiErrorAlert')?.classList.add('hidden');
+            const isImage = /^image\//i.test(file.type) || /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name || '');
+            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+
+            if (!isImage && !isPdf) {
+                showKlarifikasiError('Format file tidak didukung. Gunakan foto/screenshot (JPG, PNG, WebP) atau PDF.');
+                clearKlarifikasiBukti();
+                return;
+            }
+            if (isPdf && file.size > 5 * 1024 * 1024) {
+                showKlarifikasiError('Ukuran file PDF melebihi batas maksimal 5 MB.');
+                clearKlarifikasiBukti();
+                return;
+            }
+            if (isImage && file.size > 15 * 1024 * 1024) {
+                showKlarifikasiError('Ukuran foto terlalu besar (maksimal 15 MB sebelum kompresi).');
+                clearKlarifikasiBukti();
+                return;
+            }
+
+            try {
+                let dataUrl = '';
+                let finalMime = file.type || 'image/jpeg';
+                let finalName = file.name || ('screenshot_' + Date.now() + '.jpg');
+
+                if (isImage) {
+                    dataUrl = await compressImageToDataUrl(file, 1600, 0.82);
+                    finalMime = 'image/jpeg';
+                    finalName = finalName.replace(/\.[^.]+$/, '') + '.jpg';
+                } else {
+                    dataUrl = await readFileAsDataUrl(file);
+                    finalMime = 'application/pdf';
+                }
+
+                const base64Clean = dataUrl.replace(/^data:[^;]+;base64,/, '');
+                const estimatedBytes = Math.round((base64Clean.length * 3) / 4);
+                if (estimatedBytes > 5 * 1024 * 1024) {
+                    showKlarifikasiError('Ukuran file setelah diproses melebihi 5 MB. Gunakan file yang lebih kecil.');
+                    clearKlarifikasiBukti();
+                    return;
+                }
+
+                klarifikasiBuktiState = { base64: base64Clean, name: finalName, mimeType: finalMime, sizeBytes: estimatedBytes };
+                document.getElementById('klarifikasiBuktiName').textContent = finalName;
+                document.getElementById('klarifikasiBuktiSize').textContent = formatBytesReadable(estimatedBytes) + (isImage ? ' (siap diunggah)' : ' • PDF');
+                const thumb = document.getElementById('klarifikasiBuktiThumb');
+                const pdfIcon = document.getElementById('klarifikasiBuktiPdfIcon');
+                if (isImage) {
+                    thumb.src = dataUrl;
+                    thumb.classList.remove('hidden');
+                    pdfIcon.classList.add('hidden');
+                } else {
+                    thumb.classList.add('hidden');
+                    pdfIcon.classList.remove('hidden');
+                }
+                document.getElementById('klarifikasiBuktiDropzone').classList.add('hidden');
+                document.getElementById('klarifikasiBuktiPreview').classList.remove('hidden');
+            } catch (err) {
+                showKlarifikasiError(err.message || 'Gagal memproses file bukti dukung.');
+                clearKlarifikasiBukti();
+            }
+        }
+
+        // Dukung tempel (Ctrl+V) screenshot langsung saat modal terbuka
+        document.addEventListener('paste', (e) => {
+            const modal = document.getElementById('klarifikasiModal');
+            const form = document.getElementById('klarifikasiForm');
+            if (!modal || modal.classList.contains('hidden') || !form || form.classList.contains('hidden')) return;
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type && items[i].type.indexOf('image/') === 0) {
+                    const file = items[i].getAsFile();
+                    if (file) {
+                        e.preventDefault();
+                        processKlarifikasiFile(file);
+                        break;
+                    }
+                }
+            }
+        });
+
+        async function submitKlarifikasiForm(event) {
+            event.preventDefault();
+            document.getElementById('klarifikasiErrorAlert')?.classList.add('hidden');
+
+            const npsn = String(document.getElementById('klarifikasiNpsn')?.value || '').trim();
+            const namaSekolah = String(document.getElementById('klarifikasiNamaSekolah')?.value || '').trim();
+            const kecamatan = String(document.getElementById('klarifikasiKecamatan')?.value || '').trim();
+
+            if (!npsn || !namaSekolah) {
+                showKlarifikasiError('Data sekolah tidak valid.');
+                return;
+            }
+
+            const jenis = String(document.getElementById('klarifikasiJenisValue')?.value || '').trim();
+            if (!jenis) {
+                showKlarifikasiError('Status yang belum dilakukan tidak ditemukan untuk sekolah ini.');
+                return;
+            }
+            const alasanUtama = String(document.getElementById('klarifikasiAlasanUtama')?.value || '').trim();
+            const isNoIssue = alasanUtama.toLowerCase().includes('tidak ada kendala');
+            const keteranganRaw = String(document.getElementById('klarifikasiKeterangan')?.value || '').trim();
+            const keterangan = keteranganRaw || (isNoIssue ? '-' : '');
+            const pengisi = String(document.getElementById('klarifikasiPengisi')?.value || '').trim();
+            const jabatan = String(document.getElementById('klarifikasiJabatan')?.value || '').trim();
+            const noWa = String(document.getElementById('klarifikasiWa')?.value || '').trim();
+
+            if (!alasanUtama || (!isNoIssue && !keteranganRaw) || !pengisi || !noWa) {
+                showKlarifikasiError('Mohon lengkapi seluruh kolom yang bertanda bintang (*).');
+                return;
+            }
+            if (noWa.replace(/[^0-9]/g, '').length < 9) {
+                showKlarifikasiError('Nomor WhatsApp tidak valid. Masukkan minimal 9 digit angka.');
+                return;
+            }
+
+            const hasBukti = !!(klarifikasiBuktiState && klarifikasiBuktiState.base64);
+            setKlarifikasiSubmitting(true, hasBukti ? 'Mengunggah bukti...' : 'Mengirim...');
+
+            try {
+                const payload = {
+                    action: 'konfirmasi',
+                    npsn, namaSekolah, kecamatan, jenis,
+                    alasanUtama, keterangan,
+                    pengisi, jabatan, noWa
+                };
+                if (hasBukti) {
+                    payload.buktiBase64 = klarifikasiBuktiState.base64;
+                    payload.buktiName = klarifikasiBuktiState.name;
+                    payload.buktiMimeType = klarifikasiBuktiState.mimeType;
+                }
+
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error('Server Apps Script mengembalikan status ' + response.status);
+
+                const result = await response.json();
+                if (result && result.status === 'success') {
+                    if (!result.idLaporan) {
+                        showKlarifikasiError('Apps Script belum diperbarui. Silakan deploy ulang Code.gs versi terbaru agar data tersimpan ke sheet "konfirmasi".');
+                        return;
+                    }
+
+                    const savedRec = result.record || {
+                        idLaporan: result.idLaporan,
+                        waktu: result.waktu || '',
+                        npsn, jenis, alasanUtama, keterangan,
+                        status: 'Terkirim'
+                    };
+                    klarifikasiData.push(savedRec);
+                    computeEligibleSchools();
+
+                    document.getElementById('klarifikasiSuccessId').textContent = result.idLaporan;
+                    document.getElementById('klarifikasiSuccessSekolah').textContent = `${namaSekolah} (${npsn})`;
+                    document.getElementById('klarifikasiSuccessJenis').textContent = jenis;
+                    document.getElementById('klarifikasiSuccessAlasan').textContent = alasanUtama;
+                    const buktiRow = document.getElementById('klarifikasiSuccessBuktiRow');
+                    const buktiLink = document.getElementById('klarifikasiSuccessBuktiLink');
+                    if (result.buktiUrl && buktiRow && buktiLink) {
+                        buktiLink.href = result.buktiUrl;
+                        buktiRow.classList.remove('hidden');
+                    } else if (buktiRow) {
+                        buktiRow.classList.add('hidden');
+                    }
+
+                    document.getElementById('klarifikasiForm').classList.add('hidden');
+                    document.getElementById('klarifikasiSuccessView').classList.remove('hidden');
+                } else {
+                    throw new Error((result && result.message) || 'Gagal menyimpan data.');
+                }
+            } catch (err) {
+                console.error('Error submitting klarifikasi:', err);
+                showKlarifikasiError('Gagal mengirim data: ' + (err.message || 'Periksa koneksi internet Anda dan coba lagi.'));
+            } finally {
+                setKlarifikasiSubmitting(false);
+            }
+        }
+
+        async function loadInitialData() {
+            const loader = document.getElementById('loader');
+            const errBanner = document.getElementById('loadErrorBanner');
+            try {
+                const res = await fetch(`${scriptURL}?t=${Date.now()}`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const result = await res.json();
+                if (!result || result.status !== 'success') throw new Error(result?.message || 'Format data tidak valid');
+
+                dataPengisian = Array.isArray(result.data) ? result.data : [];
+                dataSalur = buildSalurData(dataPengisian, result.salur || []);
+                setKlarifikasiRecords(result.konfirmasi || result.klarifikasi);
+
+                if (Array.isArray(result.belanja) && result.belanja.length > 0) {
+                    dataBelanja = buildBelanjaData(result.belanja, dataPengisian);
+                } else {
+                    try {
+                        const gvizRows = await fetchBelanjaViaGviz();
+                        dataBelanja = buildBelanjaData(gvizRows, dataPengisian);
+                    } catch (gErr) {
+                        console.warn('Fallback gviz belanja gagal:', gErr);
+                        dataBelanja = [];
+                    }
+                }
+
+                computeEligibleSchools();
+
+                // Jika dibuka dengan ?npsn=..., langsung buka modal untuk sekolah tersebut
+                const params = new URLSearchParams(window.location.search);
+                const paramNpsn = params.get('npsn');
+                const paramJenis = params.get('jenis') || '';
+                if (paramNpsn) {
+                    const found = eligibleSchools.find(s => String(s.npsn).trim() === String(paramNpsn).trim());
+                    if (found) openKlarifikasiModal(found, paramJenis);
+                }
+            } catch (err) {
+                console.error('Error loading initial data:', err);
+                if (errBanner) errBanner.classList.remove('hidden');
+            } finally {
+                if (loader) {
+                    loader.classList.add('hidden');
+                    loader.classList.remove('flex');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const backBtn = document.getElementById('backToDashboardBtn');
+            if (backBtn) backBtn.href = normalizeLinkUrl('/index.html');
+            const faqLink = document.getElementById('klarifikasiFaqLink');
+            if (faqLink) faqLink.href = normalizeLinkUrl('/faq-bsi.html');
+
+            loadInitialData();
+        });
+    </script>
+</body>
+</html>

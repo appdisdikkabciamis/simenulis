@@ -130,8 +130,6 @@
         </div>
     </div>
 
-
-
     <!-- Header Section -->
     <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-2 md:gap-3">
@@ -206,7 +204,13 @@
                     </svg>
                     <span>Pengisian Data Bantuan</span>
                 </button>
-                <button id="tabBtnSalur" onclick="switchTab('salur')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-[#0e3f82] text-white shadow-sm cursor-pointer">
+                <button id="tabBtnBelanja" onclick="switchTab('belanja')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-[#0e3f82] text-white shadow-sm cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span>Pembelanjaan Bantuan</span>
+                </button>
+                <button id="tabBtnSalur" onclick="switchTab('salur')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-all duration-200 cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                     </svg>
@@ -290,8 +294,8 @@
             </div>
         </div>
 
-        <!-- Summary Cards Tab 2: Laporan Penerimaan Bantuan (Sheet Salur) -->
-        <div id="cardsSalur" class="flex flex-col gap-3 sm:gap-4">
+        <!-- Summary Cards Tab 3: Laporan Penerimaan Bantuan (Sheet Salur) -->
+        <div id="cardsSalur" class="hidden flex flex-col gap-3 sm:gap-4">
             <!-- Baris 1: 2 Card Ringkasan Penyaluran -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <!-- Card 1: Total Sekolah (Master Sasaran) -->
@@ -378,6 +382,62 @@
                         </div>
                         <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
                             Sudah Lapor: <span class="font-bold text-emerald-600 dark:text-emerald-400"><span id="countSalurLpjSudah">0</span> Sekolah</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Cards Tab 2: Pembelanjaan Bantuan (Sheet Belanja) -->
+        <div id="cardsBelanja" class="flex flex-col gap-3 sm:gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+                <!-- Card 1: Total Sekolah -->
+                <div id="cardBelanja_total" onclick="selectChartMetric('total')" class="belanja-metric-card bg-slate-50 dark:bg-slate-700/30 border border-slate-100 dark:border-slate-600/50 rounded-xl p-4 sm:p-5 flex items-center gap-3.5 sm:gap-4 transition-all cursor-pointer hover:border-blue-300 dark:hover:border-blue-500 hover:shadow-sm" title="Klik untuk menampilkan grafik Total Sekolah per Kecamatan">
+                    <div class="bg-blue-50 dark:bg-blue-900/40 p-3 sm:p-3.5 rounded-xl text-blue-600 dark:text-blue-400 flex-shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1v1H9V7zm5 0h1v1h-1V7zm-5 4h1v1H9v-1zm5 0h1v1h-1v-1zm-5 4h1v1H9v-1zm5 0h1v1h-1v-1z" /></svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">Total Sekolah</p>
+                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100" id="countBelanjaTotal">0</h3>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Sekolah</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+                            Negeri: <span id="countBelanjaNegeri" class="font-bold text-blue-600 dark:text-blue-400">0</span> • Swasta: <span id="countBelanjaSwasta" class="font-bold text-indigo-600 dark:text-indigo-400">0</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Sudah Pembelanjaan -->
+                <div id="cardBelanja_sudah" onclick="selectChartMetric('sudah')" class="belanja-metric-card bg-slate-50 dark:bg-slate-700/30 border border-slate-100 dark:border-slate-600/50 rounded-xl p-4 sm:p-5 flex items-center gap-3.5 sm:gap-4 transition-all cursor-pointer hover:border-emerald-300 dark:hover:border-emerald-500 hover:shadow-sm" title="Klik untuk menampilkan grafik Progres Sudah Pembelanjaan per Kecamatan">
+                    <div class="bg-emerald-50 dark:bg-emerald-900/40 p-3 sm:p-3.5 rounded-xl text-emerald-600 dark:text-emerald-400 flex-shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">Sudah Pembelanjaan</p>
+                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100" id="countBelanjaSudah">0</h3>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Sekolah</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+                            Capaian: <span id="pctBelanjaSudah" class="font-bold text-emerald-600 dark:text-emerald-400">0%</span> dari total
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Belum Pembelanjaan -->
+                <div id="cardBelanja_belum" onclick="selectChartMetric('belum')" class="belanja-metric-card bg-slate-50 dark:bg-slate-700/30 border border-slate-100 dark:border-slate-600/50 rounded-xl p-4 sm:p-5 flex items-center gap-3.5 sm:gap-4 transition-all cursor-pointer hover:border-rose-300 dark:hover:border-rose-500 hover:shadow-sm" title="Klik untuk menampilkan grafik Belum Pembelanjaan per Kecamatan">
+                    <div class="bg-rose-50 dark:bg-rose-900/40 p-3 sm:p-3.5 rounded-xl text-rose-500 dark:text-rose-400 flex-shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">Belum Pembelanjaan</p>
+                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100" id="countBelanjaBelum">0</h3>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Sekolah</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 whitespace-nowrap">
+                            Tersisa: <span id="pctBelanjaBelum" class="font-bold text-rose-600 dark:text-rose-400">0%</span> belum belanja
                         </p>
                     </div>
                 </div>
@@ -514,15 +574,21 @@
     <script>
         // Ganti URL ini dengan URL Web App Apps Script Anda yang baru
         const scriptURL = 'https://script.google.com/macros/s/AKfycbxBFvluoYF9ghU54oTzcWcBqZWvotfI67DuM-TiXjslFWUf3keiday9u38hN2YIiFrunA/exec';
+        const belanjaSpreadsheetId = '11zJd08zLvnAoYB7jpnw4xFcQRw75IVuOwuMgqcFTyvw';
         
-        let currentTab = 'salur'; // Default saat pertama kali halaman dibuka ke salur
+        let currentTab = 'belanja'; // Default saat pertama kali halaman dibuka ke belanja
         let activeChartMetricSalur = 'salur'; // Default grafik tab salur: 'salur'
         let activeChartMetricPengisian = 'proses'; // Default grafik tab pengisian: 'proses'
+        let activeChartMetricBelanja = 'sudah'; // Default grafik tab belanja: 'sudah'
         let dataPengisian = [];
         let headersPengisian = [];
         let dataSalur = [];
         let headersSalur = [];
         let hasFetchedSalurFallback = false;
+        let dataBelanja = [];
+        let headersBelanja = [];
+        let rawBelanjaData = [];
+        let hasFetchedBelanjaFallback = false;
 
         let globalData = [];
         let filteredData = [];
@@ -539,7 +605,7 @@
             } catch (e) {
                 console.warn('Gagal mendaftarkan ChartDataLabels', e);
             }
-            
+
             updateActiveCardStyles();
             loadData();
             
@@ -569,7 +635,7 @@
         function isInternalPageLink(url) {
             if (!url) return false;
             const raw = String(url).trim().toLowerCase();
-            return !/^(https?:\/\/|mailto:|tel:)/i.test(raw) || raw.includes('appdisdikkabciamis.github.io/simenulis/') || raw.includes('faq-bsi.html');
+            return !/^(https?:\/\/|mailto:|tel:)/i.test(raw) || raw.includes('appdisdikkabciamis.github.io/simenulis/') || raw.includes('faq-bsi.html') || raw.includes('konfirmasi.html');
         }
 
         function formatImageUrl(url) {
@@ -1026,19 +1092,28 @@
                         // Simpan headers dari server jika tersedia
                         headersPengisian = Array.isArray(result.headers) && result.headers.length > 0 ? result.headers : [];
                         headersSalur = Array.isArray(result.salurHeaders) && result.salurHeaders.length > 0 ? result.salurHeaders : [];
+                        headersBelanja = Array.isArray(result.belanjaHeaders) && result.belanjaHeaders.length > 0 ? result.belanjaHeaders : [];
 
-                        // Simpan raw data salur jika ada
+                        // Simpan raw data salur & belanja jika ada
                         rawSalurData = (result.salur !== undefined && Array.isArray(result.salur)) ? result.salur : [];
+                        rawBelanjaData = (result.belanja !== undefined && Array.isArray(result.belanja)) ? result.belanja : [];
 
                         // Proses dan normalisasi data Pengisian Data Bantuan
                         dataPengisian = normalizeData(result.data, false);
-                        sortData(dataPengisian, false);
+                        sortData(dataPengisian, 'pengisian');
 
                         // Proses dan bangun data Salur lengkap dari gabungan master Sheet 1 dan Sheet Salur
                         dataSalur = buildSalurData(result.data, rawSalurData);
-                        sortData(dataSalur, true);
+                        sortData(dataSalur, 'salur');
                         if (rawSalurData.length > 0) {
                             hasFetchedSalurFallback = true;
+                        }
+
+                        // Proses dan bangun data Pembelanjaan Bantuan dari Sheet Belanja
+                        if (rawBelanjaData.length > 0) {
+                            dataBelanja = buildBelanjaData(rawBelanjaData, result.data);
+                            sortData(dataBelanja, 'belanja');
+                            hasFetchedBelanjaFallback = true;
                         }
 
                         // Tampilkan tab yang aktif saat ini (default: pengisian/salur)
@@ -1090,6 +1165,9 @@
             }
             if (targetClean === 'laporlpj' || targetClean === 'laporpertanggungjawaban' || targetClean === 'lpj' || targetClean === 'pertanggungjawaban') {
                 return getRowValue(row, 'LPJ') || getRowValue(row, 'Pertanggungjawaban');
+            }
+            if (targetClean === 'status' || targetClean === 'statusprogres') {
+                return row['Status'] || row['Status Progres'] || '';
             }
             return '';
         }
@@ -1172,6 +1250,61 @@
             });
 
             return merged;
+        }
+
+        function extractKecamatanFromWilayah(wilayah, fallbackKec = '') {
+            const raw = String(wilayah || '').trim();
+            if (raw) {
+                const match = raw.match(/Kec(?:amatan)?\.?\s*[^·\r\n,]+/i);
+                if (match && match[0]) {
+                    const name = match[0].replace(/^Kec(?:amatan)?\.?\s*/i, '').trim();
+                    if (name) return 'Kec. ' + name;
+                }
+            }
+            if (fallbackKec && String(fallbackKec).trim() !== '') {
+                return String(fallbackKec).trim();
+            }
+            return raw || '-';
+        }
+
+        function buildBelanjaData(belanjaRows, pengisianRows) {
+            const bRows = Array.isArray(belanjaRows) ? belanjaRows : [];
+            const pRows = Array.isArray(pengisianRows) ? pengisianRows : [];
+
+            const masterKecMap = new Map();
+            pRows.forEach(row => {
+                const npsn = String(row.NPSN || getRowValue(row, 'NPSN') || '').trim();
+                const kec = String(getRowValue(row, 'Kecamatan') || '').trim();
+                if (npsn && kec) {
+                    masterKecMap.set(npsn, kec);
+                }
+            });
+
+            const normalized = [];
+            bRows.forEach(bRow => {
+                const npsn = String(bRow.NPSN || getRowValue(bRow, 'NPSN') || '').trim();
+                const nama = String(bRow['Nama Sekolah'] || getRowValue(bRow, 'Nama Sekolah') || '').trim();
+                if (!npsn && !nama) return;
+
+                const rowCopy = { ...bRow };
+                rowCopy['NPSN'] = npsn;
+                rowCopy['Nama Sekolah'] = nama;
+
+                const rawWilayah = getRowValue(bRow, 'Wilayah') || '';
+                const existingKec = getRowValue(bRow, 'Kecamatan') || '';
+                const fallbackKec = existingKec || (npsn ? (masterKecMap.get(npsn) || '') : '');
+                rowCopy['Kecamatan'] = extractKecamatanFromWilayah(rawWilayah, fallbackKec);
+                rowCopy['Bentuk'] = String(getRowValue(bRow, 'Bentuk') || '-').trim() || '-';
+
+                const rawPembelanjaan = String(getRowValue(bRow, 'Pembelanjaan') || '').toLowerCase().trim();
+                const isSudah = rawPembelanjaan.includes('sudah') || rawPembelanjaan === 'ya' || rawPembelanjaan === 'ada' || rawPembelanjaan === 'selesai' || rawPembelanjaan === 'v' || rawPembelanjaan === '✓' || rawPembelanjaan === 'true' || rawPembelanjaan === '1';
+                rowCopy['Pembelanjaan'] = isSudah ? 'Sudah' : 'Belum';
+                rowCopy['Status'] = rowCopy['Pembelanjaan'];
+
+                normalized.push(rowCopy);
+            });
+
+            return normalized;
         }
 
         function getDerivedSalurStatus(row) {
@@ -1267,6 +1400,14 @@
                     <option value="sedang proses">Status: Sedang Proses</option>
                     <option value="lengkap">Status: Lengkap</option>
                 `;
+            } else if (currentTab === 'belanja') {
+                filterStatus.innerHTML = `
+                    <option value="">Semua Status</option>
+                    <option value="belum">Pembelanjaan: Belum</option>
+                    <option value="sudah">Pembelanjaan: Sudah</option>
+                    <option value="negeri">Bentuk: Negeri</option>
+                    <option value="swasta">Bentuk: Swasta</option>
+                `;
             } else {
                 filterStatus.innerHTML = `
                     <option value="">Semua Status</option>
@@ -1293,8 +1434,9 @@
                 }
                 
                 let currentStatus = '';
-                if (rowCopy['Status']) {
-                    const s = String(rowCopy['Status']).toLowerCase().trim();
+                const rawStatVal = rowCopy['Status'] || rowCopy['Status Progres'] || getRowValue(rowCopy, 'Status') || '';
+                if (rawStatVal) {
+                    const s = String(rawStatVal).toLowerCase().trim();
                     if (s.includes('ditandatangani kepala sekolah')) {
                         rowCopy['Status'] = 'Sudah TTD Kepsek';
                         currentStatus = 'sudah ttd kepsek';
@@ -1302,7 +1444,11 @@
                         rowCopy['Status'] = 'Tahap Mengisi Biodata';
                         currentStatus = 'tahap mengisi biodata';
                     } else {
+                        rowCopy['Status'] = String(rawStatVal).trim();
                         currentStatus = s;
+                    }
+                    if (rowCopy['Status Progres'] !== undefined) {
+                        rowCopy['Status Progres'] = rowCopy['Status'];
                     }
                 }
                 
@@ -1315,16 +1461,16 @@
                     if (!rowCopy['SPTJM']) rowCopy['SPTJM'] = 'ada';
                     if (!rowCopy['TTD PPK']) rowCopy['TTD PPK'] = 'ada';
                     if (!rowCopy['E-Materai']) rowCopy['E-Materai'] = 'ada';
-                } else if (currentStatus.includes('tte ppk') || currentStatus.includes('e-materai')) {
+                } else if (currentStatus.includes('tte ppk') || currentStatus.includes('ttd ppk') || currentStatus.includes('ppk') || currentStatus.includes('e-materai')) {
                     if (!rowCopy['Biodata']) rowCopy['Biodata'] = 'ada';
                     if (!rowCopy['PKS']) rowCopy['PKS'] = 'ada';
                     if (!rowCopy['SPTJM']) rowCopy['SPTJM'] = 'ada';
                     if (!rowCopy['TTD PPK']) rowCopy['TTD PPK'] = 'ada';
-                } else if (currentStatus === 'sudah ttd kepsek' || currentStatus.includes('ditandatangani kepala sekolah') || currentStatus.includes('menunggu ppk')) {
+                } else if (currentStatus === 'sudah ttd kepsek' || currentStatus.includes('ttd kepsek') || currentStatus.includes('ditandatangani kepala sekolah') || currentStatus.includes('kepala sekolah') || currentStatus.includes('menunggu ppk')) {
                     if (!rowCopy['Biodata']) rowCopy['Biodata'] = 'ada';
                     if (!rowCopy['PKS']) rowCopy['PKS'] = 'ada';
                     if (!rowCopy['SPTJM']) rowCopy['SPTJM'] = 'ada';
-                } else if (currentStatus === 'mengisi biodata' || currentStatus.includes('proses pengisian data')) {
+                } else if (currentStatus === 'mengisi biodata' || currentStatus.includes('biodata') || currentStatus.includes('proses pengisian data')) {
                     if (!rowCopy['Biodata']) rowCopy['Biodata'] = 'ada';
                 }
 
@@ -1332,11 +1478,16 @@
             });
         }
 
-        function sortData(list, isSalur = (currentTab === 'salur')) {
+        function sortData(list, tabType = currentTab) {
+            const mode = typeof tabType === 'boolean' ? (tabType ? 'salur' : 'pengisian') : tabType;
             list.sort((a, b) => {
                 const getWeight = (row) => {
+                    if (mode === 'belanja') {
+                        const valBelanja = String(getRowValue(row, 'Pembelanjaan') || '').toLowerCase().trim();
+                        return valBelanja.includes('sudah') ? 2 : 1;
+                    }
                     if (row.isRejected) return 1;
-                    if (isSalur) {
+                    if (mode === 'salur') {
                         const rawStatus = (getRowValue(row, 'Status') || getDerivedSalurStatus(row)).toLowerCase().trim();
                         if (row.isRejected || rawStatus.includes('tolak')) return 1;
                         if (!row.inSalur || rawStatus.includes('belum terima') || rawStatus === 'belum salur') return 2;
@@ -1361,11 +1512,15 @@
                     return weightA - weightB;
                 }
                 
-                // Jika status sama, urutkan berdasarkan kecamatan A-Z
+                // Jika status sama, urutkan berdasarkan kecamatan A-Z lalu nama sekolah A-Z
                 const kecA = String(getRowValue(a, 'Kecamatan') || '').toLowerCase();
                 const kecB = String(getRowValue(b, 'Kecamatan') || '').toLowerCase();
                 if (kecA < kecB) return -1;
                 if (kecA > kecB) return 1;
+                const namaA = String(getRowValue(a, 'Nama Sekolah') || '').toLowerCase();
+                const namaB = String(getRowValue(b, 'Nama Sekolah') || '').toLowerCase();
+                if (namaA < namaB) return -1;
+                if (namaA > namaB) return 1;
                 return 0;
             });
         }
@@ -1375,22 +1530,26 @@
             
             const btnPengisian = document.getElementById('tabBtnPengisian');
             const btnSalur = document.getElementById('tabBtnSalur');
+            const btnBelanja = document.getElementById('tabBtnBelanja');
             const subtitle = document.getElementById('sectionSubtitle');
             const downloadPdfBtn = document.getElementById('downloadPdfBtn');
             
             const cardsPengisian = document.getElementById('cardsPengisian');
             const cardsSalur = document.getElementById('cardsSalur');
+            const cardsBelanja = document.getElementById('cardsBelanja');
+
+            const activeBtnClass = "flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-[#0e3f82] text-white shadow-sm cursor-pointer";
+            const inactiveBtnClass = "flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-all duration-200 cursor-pointer";
+
+            if (btnPengisian) btnPengisian.className = (currentTab === 'pengisian') ? activeBtnClass : inactiveBtnClass;
+            if (btnSalur) btnSalur.className = (currentTab === 'salur') ? activeBtnClass : inactiveBtnClass;
+            if (btnBelanja) btnBelanja.className = (currentTab === 'belanja') ? activeBtnClass : inactiveBtnClass;
+
+            if (cardsPengisian) cardsPengisian.classList.toggle('hidden', currentTab !== 'pengisian');
+            if (cardsSalur) cardsSalur.classList.toggle('hidden', currentTab !== 'salur');
+            if (cardsBelanja) cardsBelanja.classList.toggle('hidden', currentTab !== 'belanja');
             
             if (currentTab === 'pengisian') {
-                if (cardsPengisian) cardsPengisian.classList.remove('hidden');
-                if (cardsSalur) cardsSalur.classList.add('hidden');
-                
-                if (btnPengisian) {
-                    btnPengisian.className = "flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-[#0e3f82] text-white shadow-sm cursor-pointer";
-                }
-                if (btnSalur) {
-                    btnSalur.className = "flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-all duration-200 cursor-pointer";
-                }
                 if (subtitle) {
                     subtitle.innerText = "Ringkasan status progress administrasi dan pelaporan di aplikasi simenulis";
                 }
@@ -1399,16 +1558,23 @@
                 }
                 
                 globalData = [...dataPengisian];
+            } else if (currentTab === 'belanja') {
+                if (subtitle) {
+                    subtitle.innerText = "Ringkasan status progres pembelanjaan bantuan sekolah (Sheet Belanja)";
+                }
+                if (downloadPdfBtn) {
+                    downloadPdfBtn.title = "Download Daftar Pembelanjaan Bantuan";
+                }
+
+                if (dataBelanja.length === 0 && !hasFetchedBelanjaFallback) {
+                    updateFilterStatusOptions();
+                    updateActiveCardStyles();
+                    fetchBelanjaFallback();
+                    return;
+                }
+
+                globalData = [...dataBelanja];
             } else {
-                if (cardsPengisian) cardsPengisian.classList.add('hidden');
-                if (cardsSalur) cardsSalur.classList.remove('hidden');
-                
-                if (btnSalur) {
-                    btnSalur.className = "flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-[#0e3f82] text-white shadow-sm cursor-pointer";
-                }
-                if (btnPengisian) {
-                    btnPengisian.className = "flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-all duration-200 cursor-pointer";
-                }
                 if (subtitle) {
                     subtitle.innerText = "Ringkasan status progress administrasi dan pelaporan penerimaan bantuan (Sheet Salur)";
                 }
@@ -1441,6 +1607,143 @@
             // Render header tabel dan data
             renderTableHeader();
             applyFilters();
+        }
+
+        function fetchBelanjaViaGviz() {
+            return new Promise((resolve, reject) => {
+                const cbName = '__handleBelanjaGviz_' + Date.now();
+                const script = document.createElement('script');
+                let settled = false;
+
+                const cleanup = () => {
+                    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                };
+
+                const timer = setTimeout(() => {
+                    if (!settled) {
+                        settled = true;
+                        cleanup();
+                        reject(new Error('Timeout mengambil sheet belanja'));
+                    }
+                }, 15000);
+
+                window[cbName] = function(response) {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    try {
+                        if (!response || response.status !== 'ok' || !response.table) {
+                            reject(new Error('Format respons sheet belanja tidak valid'));
+                            return;
+                        }
+                        const cols = response.table.cols || [];
+                        const rows = response.table.rows || [];
+                        let headers = cols.map(c => String(c.label || '').trim());
+                        let startIdx = 0;
+
+                        if (headers.every(h => !h) && rows.length > 0 && rows[0].c) {
+                            headers = rows[0].c.map(cell => (cell && cell.v !== null && cell.v !== undefined) ? String(cell.f || cell.v).trim() : '');
+                            startIdx = 1;
+                        }
+
+                        const mapped = [];
+                        for (let i = startIdx; i < rows.length; i++) {
+                            const r = rows[i];
+                            if (!r || !r.c) continue;
+                            const obj = {};
+                            let hasValue = false;
+                            headers.forEach((h, idx) => {
+                                if (!h) return;
+                                const cell = r.c[idx];
+                                const val = (cell && cell.f !== undefined && cell.f !== null)
+                                    ? String(cell.f).trim()
+                                    : (cell && cell.v !== undefined && cell.v !== null ? String(cell.v).trim() : '');
+                                if (val !== '') hasValue = true;
+                                obj[h] = val;
+                            });
+                            if (hasValue) mapped.push(obj);
+                        }
+                        resolve({ data: mapped, headers: headers.filter(Boolean) });
+                    } catch (err) {
+                        reject(err);
+                    }
+                };
+
+                script.onerror = () => {
+                    if (!settled) {
+                        settled = true;
+                        clearTimeout(timer);
+                        cleanup();
+                        reject(new Error('Gagal memuat script sheet belanja'));
+                    }
+                };
+
+                script.src = `https://docs.google.com/spreadsheets/d/${belanjaSpreadsheetId}/gviz/tq?sheet=belanja&tqx=responseHandler:${cbName}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        function fetchBelanjaFallback() {
+            const loader = document.getElementById('loader');
+            const loaderText = document.getElementById('loaderText');
+            if (loaderText) loaderText.innerText = 'Mengambil data Pembelanjaan Bantuan...';
+            if (loader) {
+                loader.classList.remove('hidden');
+                loader.classList.add('flex');
+            }
+
+            const finishLoad = (rows, headers) => {
+                if (loader) {
+                    loader.classList.add('hidden');
+                    loader.classList.remove('flex');
+                }
+                hasFetchedBelanjaFallback = true;
+                headersBelanja = Array.isArray(headers) ? headers : [];
+                rawBelanjaData = Array.isArray(rows) ? rows : [];
+                dataBelanja = buildBelanjaData(rawBelanjaData, dataPengisian);
+                sortData(dataBelanja, 'belanja');
+
+                if (currentTab === 'belanja') {
+                    globalData = [...dataBelanja];
+                    updateFilterStatusOptions();
+                    updateActiveCardStyles();
+                    populateKecamatanFilter();
+                    renderTableHeader();
+                    applyFilters();
+                }
+            };
+
+            const sep = scriptURL.includes('?') ? '&' : '?';
+            const belanjaUrl = scriptURL + sep + 'sheet=belanja';
+
+            fetch(belanjaUrl)
+                .then(res => res.json())
+                .then(result => {
+                    const hasBelanjaFromScript = result && result.status === 'success' && (
+                        (Array.isArray(result.belanja) && result.belanja.length > 0) ||
+                        (Array.isArray(result.headers) && result.headers.some(h => String(h).toLowerCase().includes('pembelanjaan')))
+                    );
+                    if (hasBelanjaFromScript) {
+                        const rows = (Array.isArray(result.belanja) && result.belanja.length > 0) ? result.belanja : result.data;
+                        const hdrs = (Array.isArray(result.belanjaHeaders) && result.belanjaHeaders.length > 0) ? result.belanjaHeaders : result.headers;
+                        finishLoad(rows, hdrs);
+                    } else {
+                        // Fallback otomatis jika Apps Script belum di-deploy ulang dengan dukungan sheet belanja
+                        return fetchBelanjaViaGviz().then(gvizRes => {
+                            finishLoad(gvizRes.data, gvizRes.headers);
+                        });
+                    }
+                })
+                .catch(() => {
+                    return fetchBelanjaViaGviz()
+                        .then(gvizRes => finishLoad(gvizRes.data, gvizRes.headers))
+                        .catch(err => {
+                            console.error('Error fetching belanja sheet:', err);
+                            finishLoad([], []);
+                        });
+                });
         }
 
         function fetchSalurFallback() {
@@ -1590,6 +1893,22 @@
                         } else {
                             matchStat = rawStatus.includes(filterStat);
                         }
+                    } else if (currentTab === 'belanja') {
+                        const valBelanja = String(getRowValue(row, 'Pembelanjaan') || '').toLowerCase().trim();
+                        const valBentuk = String(getRowValue(row, 'Bentuk') || '').toLowerCase().trim();
+                        const isSudahBelanja = valBelanja.includes('sudah');
+
+                        if (filterStat === 'sudah') {
+                            matchStat = isSudahBelanja;
+                        } else if (filterStat === 'belum') {
+                            matchStat = !isSudahBelanja;
+                        } else if (filterStat === 'negeri') {
+                            matchStat = valBentuk === 'negeri';
+                        } else if (filterStat === 'swasta') {
+                            matchStat = valBentuk === 'swasta';
+                        } else {
+                            matchStat = valBelanja.includes(filterStat);
+                        }
                     } else {
                         const rawStatus = String(row['Status'] || '').toLowerCase().trim();
                         if (row.isRejected || rawStatus.includes('tolak') || rawStatus === 'verval ditolak') {
@@ -1630,6 +1949,48 @@
 
         function updateSummaryCards(data) {
             const filterKec = document.getElementById('filterKecamatan') ? document.getElementById('filterKecamatan').value : '';
+
+            if (currentTab === 'belanja') {
+                let totalBelanja = 0;
+                let sudahBelanja = 0;
+                let belumBelanja = 0;
+                let countNegeri = 0;
+                let countSwasta = 0;
+
+                data.forEach(row => {
+                    totalBelanja++;
+                    const valBelanja = String(getRowValue(row, 'Pembelanjaan') || '').toLowerCase().trim();
+                    if (valBelanja.includes('sudah')) {
+                        sudahBelanja++;
+                    } else {
+                        belumBelanja++;
+                    }
+                    const valBentuk = String(getRowValue(row, 'Bentuk') || '').toLowerCase().trim();
+                    if (valBentuk === 'negeri') countNegeri++;
+                    else if (valBentuk === 'swasta') countSwasta++;
+                });
+
+                const pctSudah = totalBelanja > 0 ? ((sudahBelanja / totalBelanja) * 100).toFixed(1).replace(/\.0$/, '') : 0;
+                const pctBelum = totalBelanja > 0 ? ((belumBelanja / totalBelanja) * 100).toFixed(1).replace(/\.0$/, '') : 0;
+
+                const elTotal = document.getElementById('countBelanjaTotal');
+                const elNegeri = document.getElementById('countBelanjaNegeri');
+                const elSwasta = document.getElementById('countBelanjaSwasta');
+                const elSudah = document.getElementById('countBelanjaSudah');
+                const elBelum = document.getElementById('countBelanjaBelum');
+                const elPctSudah = document.getElementById('pctBelanjaSudah');
+                const elPctBelum = document.getElementById('pctBelanjaBelum');
+
+                if (elTotal) elTotal.innerText = Number(totalBelanja).toLocaleString('id-ID');
+                if (elNegeri) elNegeri.innerText = Number(countNegeri).toLocaleString('id-ID');
+                if (elSwasta) elSwasta.innerText = Number(countSwasta).toLocaleString('id-ID');
+                if (elSudah) elSudah.innerText = Number(sudahBelanja).toLocaleString('id-ID');
+                if (elBelum) elBelum.innerText = Number(belumBelanja).toLocaleString('id-ID');
+                if (elPctSudah) elPctSudah.innerText = pctSudah + '%';
+                if (elPctBelum) elPctBelum.innerText = pctBelum + '%';
+
+                return;
+            }
 
             if (currentTab === 'salur') {
                 let totalSekolahMaster = 0;
@@ -1778,6 +2139,8 @@
         function selectChartMetric(metric) {
             if (currentTab === 'salur') {
                 activeChartMetricSalur = metric;
+            } else if (currentTab === 'belanja') {
+                activeChartMetricBelanja = metric;
             } else {
                 activeChartMetricPengisian = metric;
             }
@@ -1792,8 +2155,9 @@
         }
 
         function updateActiveCardStyles() {
-            const isSalur = (currentTab === 'salur');
-            const activeMetric = isSalur ? activeChartMetricSalur : activeChartMetricPengisian;
+            const activeMetric = currentTab === 'salur'
+                ? activeChartMetricSalur
+                : (currentTab === 'belanja' ? activeChartMetricBelanja : activeChartMetricPengisian);
 
             const salurCards = [
                 { key: 'total', id: 'cardSalur_total', ring: 'ring-blue-500', border: 'border-blue-400' },
@@ -1812,15 +2176,23 @@
                 { key: 'lengkap',   id: 'cardPengisian_lengkap',   ring: 'ring-emerald-500', border: 'border-emerald-400' }
             ];
 
-            const allCards = isSalur ? salurCards : pengisianCards;
+            const belanjaCards = [
+                { key: 'total', id: 'cardBelanja_total', ring: 'ring-blue-500',    border: 'border-blue-400' },
+                { key: 'sudah', id: 'cardBelanja_sudah', ring: 'ring-emerald-500', border: 'border-emerald-400' },
+                { key: 'belum', id: 'cardBelanja_belum', ring: 'ring-rose-500',    border: 'border-rose-400' }
+            ];
+
+            const allCards = currentTab === 'salur'
+                ? salurCards
+                : (currentTab === 'belanja' ? belanjaCards : pengisianCards);
 
             allCards.forEach(c => {
                 const el = document.getElementById(c.id);
                 if (!el) return;
 
                 el.classList.remove(
-                    'ring-2', 'ring-blue-500', 'ring-emerald-500', 'ring-sky-500', 'ring-amber-500', 'ring-purple-500', 'ring-slate-400', 'ring-violet-500', 'ring-indigo-500',
-                    'border-blue-400', 'border-emerald-400', 'border-sky-400', 'border-amber-400', 'border-purple-400', 'border-slate-400', 'border-violet-400', 'border-indigo-400',
+                    'ring-2', 'ring-blue-500', 'ring-emerald-500', 'ring-sky-500', 'ring-amber-500', 'ring-purple-500', 'ring-slate-400', 'ring-violet-500', 'ring-indigo-500', 'ring-rose-500',
+                    'border-blue-400', 'border-emerald-400', 'border-sky-400', 'border-amber-400', 'border-purple-400', 'border-slate-400', 'border-violet-400', 'border-indigo-400', 'border-rose-400',
                     'bg-white', 'dark:bg-slate-700', 'shadow-md', 'scale-[1.01]'
                 );
 
@@ -2023,6 +2395,56 @@
                             }
                         }
                     });
+                }
+            } else if (currentTab === 'belanja') {
+                // Tab Pembelanjaan Bantuan
+                const metric = activeChartMetricBelanja || 'sudah';
+
+                data.forEach(row => {
+                    let rawKec = String(getRowValue(row, 'Kecamatan') || 'Tidak Diketahui').trim();
+                    let kec = rawKec.replace(/^Kec(?:amatan)?\.?\s+/i, '').trim();
+                    if (selectedKec && kec.toLowerCase() !== selectedKec) return;
+
+                    if (!kecMap[kec]) {
+                        kecMap[kec] = { total: 0, count: 0 };
+                    }
+                    kecMap[kec].total++;
+
+                    const valBelanja = String(getRowValue(row, 'Pembelanjaan') || '').toLowerCase().trim();
+                    const isSudah = valBelanja.includes('sudah');
+
+                    if (metric === 'total') {
+                        isCountMetric = true;
+                        kecMap[kec].count++;
+                    } else if (metric === 'belum') {
+                        if (!isSudah) {
+                            kecMap[kec].count++;
+                        }
+                    } else {
+                        if (isSudah) {
+                            kecMap[kec].count++;
+                        }
+                    }
+                });
+
+                if (metric === 'total') {
+                    isCountMetric = true;
+                    titleText = 'Total Sekolah Pembelanjaan per Kecamatan';
+                    subtitleText = 'Jumlah total sekolah pada data pembelanjaan bantuan per kecamatan';
+                    chartLabel = 'Total Sekolah';
+                    barBgColor = '#2563eb';
+                } else if (metric === 'belum') {
+                    titleText = 'Persentase Belum Pembelanjaan per Kecamatan';
+                    subtitleText = 'Persentase sekolah yang belum melakukan pembelanjaan bantuan di setiap kecamatan';
+                    chartLabel = 'Belum Pembelanjaan (%)';
+                    barBgColor = '#e11d48'; // rose
+                    tooltipDesc = 'belum pembelanjaan dari';
+                } else {
+                    titleText = 'Progres Pembelanjaan Bantuan per Kecamatan';
+                    subtitleText = 'Persentase sekolah yang sudah melakukan pembelanjaan bantuan di setiap kecamatan';
+                    chartLabel = 'Sudah Pembelanjaan (%)';
+                    barBgColor = '#059669'; // emerald
+                    tooltipDesc = 'sudah pembelanjaan dari';
                 }
             } else {
                 // Tab Pengisian Data Bantuan
@@ -2233,6 +2655,9 @@
             if (currentTab === 'salur') {
                 return ['Kecamatan', 'NPSN', 'Nama Sekolah', 'Dana Diterima', 'Lapor Dana Diterima', 'Lapor BAST', 'Lapor LPJ', 'Status'];
             }
+            if (currentTab === 'belanja') {
+                return ['Kecamatan', 'NPSN', 'Nama Sekolah', 'Pembelanjaan'];
+            }
             if (Array.isArray(headersPengisian) && headersPengisian.length > 0) {
                 const filtered = headersPengisian.filter(h => {
                     const hl = String(h).trim().toLowerCase();
@@ -2255,6 +2680,8 @@
                 let label = col;
                 if (colLower === 'tgl dana diterima') {
                     label = 'Tgl Terima';
+                } else if (colLower === 'pembelanjaan') {
+                    label = 'Pembelanjaan melalui SIPLah';
                 }
                 
                 if (colLower === 'kecamatan' || colLower === 'npsn' || colLower === 'nama sekolah' || colLower === 'sekolah') {
@@ -2317,7 +2744,7 @@
                         rowHtml += `<td class="px-2 py-3 font-medium text-slate-800 dark:text-slate-200 leading-snug">${escapeHTML(val || '-')}</td>`;
                     } else if (colLower === 'bentuk') {
                         rowHtml += `<td class="px-2 py-3 text-center">${formatBentuk(val)}</td>`;
-                    } else if (colLower === 'dana diterima' || colLower === 'lapor dana diterima' || colLower === 'dana') {
+                    } else if (colLower === 'dana diterima' || colLower === 'lapor dana diterima' || colLower === 'dana' || colLower === 'pembelanjaan') {
                         rowHtml += `<td class="px-2 py-3 text-center">${formatStatusSudahBelum(val)}</td>`;
                     } else if (colLower === 'lapor bast' || colLower === 'bast' || colLower === 'lapor lpj' || colLower === 'lpj') {
                         rowHtml += `<td class="px-2 py-3 text-center">${currentTab === 'salur' ? formatStatusSudahBelum(val) : formatIcon(val)}</td>`;
@@ -2450,6 +2877,7 @@
             let reportTitle = "";
             let filePrefix = "";
             const isSalur = (currentTab === 'salur');
+            const isBelanja = (currentTab === 'belanja');
 
             if (isSalur) {
                 reportTitle = "Daftar Sekolah - Laporan Penerimaan Bantuan";
@@ -2457,6 +2885,14 @@
                 dataToExport = filteredData.length > 0 ? filteredData : globalData;
                 if (dataToExport.length === 0) {
                     alert('Tidak ada data sekolah pada Laporan Penerimaan Bantuan.');
+                    return;
+                }
+            } else if (isBelanja) {
+                reportTitle = "Daftar Sekolah - Pembelanjaan Bantuan";
+                filePrefix = "Pembelanjaan_Bantuan";
+                dataToExport = filteredData.length > 0 ? filteredData : globalData;
+                if (dataToExport.length === 0) {
+                    alert('Tidak ada data sekolah pada Pembelanjaan Bantuan.');
                     return;
                 }
             } else {
@@ -2577,6 +3013,17 @@
                         getRowValue(row, 'BAST') || 'Belum',
                         getRowValue(row, 'LPJ') || 'Belum',
                         st
+                    ];
+                });
+            } else if (isBelanja) {
+                columns = ["No", "Kecamatan", "NPSN", "Nama Sekolah", "Pembelanjaan melalui SIPLah"];
+                rows = dataToExport.map((row, index) => {
+                    return [
+                        index + 1,
+                        getRowValue(row, 'Kecamatan') || '-',
+                        getRowValue(row, 'NPSN') || '-',
+                        getRowValue(row, 'Nama Sekolah') || '-',
+                        getRowValue(row, 'Pembelanjaan') || 'Belum'
                     ];
                 });
             } else {
