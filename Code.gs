@@ -307,23 +307,27 @@ function doPost(e) {
       const jenis = String(payload.jenis || payload["Jenis Belum"] || "").trim();
       const alasanUtama = String(payload.alasanUtama || payload["Kendala Utama"] || payload["Alasan Utama"] || payload.kategori || "").trim();
       let keterangan = String(payload.keterangan || payload["Penjelasan Detail"] || payload.uraian || "").trim();
-      const pengisi = String(payload.pengisi || payload["Nama Pengisi"] || payload.pelapor || "").trim();
-      const jabatan = String(payload.jabatan || payload.Jabatan || "").trim();
-      const noWa = String(payload.noWa || payload["No. WhatsApp"] || "").trim();
+      let pengisi = String(payload.pengisi || payload["Nama Pengisi"] || payload.pelapor || "").trim();
+      let jabatan = String(payload.jabatan || payload.Jabatan || "").trim();
+      let noWa = String(payload.noWa || payload["No. WhatsApp"] || "").trim();
       const buktiBase64 = String(payload.buktiBase64 || "").trim();
       const buktiName = String(payload.buktiName || "").trim();
       const buktiMimeType = String(payload.buktiMimeType || "image/jpeg").trim();
 
-      const isNoIssue = alasanUtama.toLowerCase().indexOf("tidak ada kendala") !== -1;
+      const alasanLower = alasanUtama.toLowerCase();
+      const isNoIssue = alasanLower.indexOf("tidak ada kendala") !== -1 || alasanLower.indexOf("sedang dalam proses") !== -1;
 
-      if (!npsn || !namaSekolah || !jenis || !alasanUtama || (!isNoIssue && !keterangan) || !pengisi || !noWa) {
+      if (!npsn || !namaSekolah || !jenis || !alasanUtama || (!isNoIssue && (!keterangan || !pengisi || !noWa))) {
         return createJsonResponse({
           status: "error",
           message: "Mohon lengkapi seluruh kolom wajib pada formulir konfirmasi."
         });
       }
-      if (!keterangan && isNoIssue) {
-        keterangan = "-";
+      if (isNoIssue) {
+        if (!keterangan) keterangan = "-";
+        if (!pengisi) pengisi = "-";
+        if (!jabatan) jabatan = "-";
+        if (!noWa) noWa = "-";
       }
 
       const defaultHeaders = [
