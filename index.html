@@ -183,7 +183,7 @@
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div class="flex flex-col">
                 <h2 class="text-lg md:text-xl font-bold text-slate-800 dark:text-slate-100">Statistik & Data Progres</h2>
-                <p id="sectionSubtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Ringkasan status progress administrasi dan pelaporan di aplikasi simenulis</p>
+                <p id="sectionSubtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Ringkasan status progress administrasi dan pelaporan penerimaan bantuan (Sheet Salur)</p>
             </div>
             
             <!-- Update Info (Right Aligned) -->
@@ -204,13 +204,13 @@
                     </svg>
                     <span>Pengisian Data Bantuan</span>
                 </button>
-                <button id="tabBtnBelanja" onclick="switchTab('belanja')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-[#0e3f82] text-white shadow-sm cursor-pointer">
+                <button id="tabBtnBelanja" onclick="switchTab('belanja')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-all duration-200 cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
                     <span>Pembelanjaan Bantuan</span>
                 </button>
-                <button id="tabBtnSalur" onclick="switchTab('salur')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-all duration-200 cursor-pointer">
+                <button id="tabBtnSalur" onclick="switchTab('salur')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-[#0e3f82] text-white shadow-sm cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                     </svg>
@@ -295,7 +295,7 @@
         </div>
 
         <!-- Summary Cards Tab 3: Laporan Penerimaan Bantuan (Sheet Salur) -->
-        <div id="cardsSalur" class="hidden flex flex-col gap-3 sm:gap-4">
+        <div id="cardsSalur" class="flex flex-col gap-3 sm:gap-4">
             <!-- Baris 1: 2 Card Ringkasan Penyaluran -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <!-- Card 1: Total Sekolah (Master Sasaran) -->
@@ -389,7 +389,7 @@
         </div>
 
         <!-- Summary Cards Tab 2: Pembelanjaan Bantuan (Sheet Belanja) -->
-        <div id="cardsBelanja" class="flex flex-col gap-3 sm:gap-4">
+        <div id="cardsBelanja" class="hidden flex flex-col gap-3 sm:gap-4">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
                 <!-- Card 1: Total Sekolah -->
                 <div id="cardBelanja_total" onclick="selectChartMetric('total')" class="belanja-metric-card bg-slate-50 dark:bg-slate-700/30 border border-slate-100 dark:border-slate-600/50 rounded-xl p-4 sm:p-5 flex items-center gap-3.5 sm:gap-4 transition-all cursor-pointer hover:border-blue-300 dark:hover:border-blue-500 hover:shadow-sm" title="Klik untuk menampilkan grafik Total Sekolah per Kecamatan">
@@ -503,7 +503,7 @@
                 </div>
 
                 <!-- Download PDF Button -->
-                <button id="downloadPdfBtn" onclick="downloadPDF()" class="flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 w-[38px] h-[38px] rounded-lg transition-colors shadow-sm border border-slate-200 dark:border-slate-600 flex-shrink-0" title="Download Daftar Verval Ditolak, Belum Mulai & Tahap Mengisi Biodata">
+                <button id="downloadPdfBtn" onclick="downloadPDF()" class="flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 w-[38px] h-[38px] rounded-lg transition-colors shadow-sm border border-slate-200 dark:border-slate-600 flex-shrink-0" title="Download Daftar Laporan Penerimaan Bantuan">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                 </button>
             </div>
@@ -576,7 +576,7 @@
         const scriptURL = 'https://script.google.com/macros/s/AKfycbxBFvluoYF9ghU54oTzcWcBqZWvotfI67DuM-TiXjslFWUf3keiday9u38hN2YIiFrunA/exec';
         const belanjaSpreadsheetId = '11zJd08zLvnAoYB7jpnw4xFcQRw75IVuOwuMgqcFTyvw';
         
-        let currentTab = 'belanja'; // Default saat pertama kali halaman dibuka ke belanja
+        let currentTab = 'salur'; // Default saat pertama kali halaman dibuka ke Laporan Penerimaan Bantuan
         let activeChartMetricSalur = 'salur'; // Default grafik tab salur: 'salur'
         let activeChartMetricPengisian = 'proses'; // Default grafik tab pengisian: 'proses'
         let activeChartMetricBelanja = 'sudah'; // Default grafik tab belanja: 'sudah'
